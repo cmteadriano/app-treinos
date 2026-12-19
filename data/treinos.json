@@ -1,5 +1,5 @@
 {
-  "_leia": "Treino do Adriano: real (foco jiu-jitsu). Treino da Renata: EXEMPLO — substituir. 'ex' = chave em exercicios.json; 'descanso' em segundos.",
+  "_leia": "Treinos reais de Adriano (jiu-jitsu, 3x) e Renata (pernas/glúteos, 5x). 'ex' = chave em exercicios.json; 'descanso' em segundos (0 = sem cronômetro).",
   "usuarios": [
     {
       "id": "adriano",
@@ -147,6 +147,7 @@
     {
       "id": "renata",
       "nome": "Renata",
+      "observacao": "Foco: pernas e glúteos firmes, emagrecimento e manutenção da forma. 5x por semana, na ordem A→B→C→D→E. Aqueça 5 min na esteira. Use uma carga em que as últimas 2 repetições fiquem difíceis, mas com boa técnica. Fez todas as reps com facilidade? Suba um pouco a carga na próxima. O emagrecimento depende principalmente da alimentação; o treino preserva e firma a musculatura.",
       "treinos": [
         {
           "id": "A",
@@ -156,13 +157,22 @@
               "ex": "elevacao-pelvica",
               "series": 4,
               "reps": "10-12",
-              "descanso": 90
+              "descanso": 90,
+              "obs": "Segure 1 s no topo."
             },
             {
-              "ex": "stiff",
+              "ex": "terra-romeno",
               "series": 3,
               "reps": "10-12",
-              "descanso": 75
+              "descanso": 90,
+              "obs": "Pode ser com halteres."
+            },
+            {
+              "ex": "agachamento-bulgaro",
+              "series": 3,
+              "reps": "10 cada perna",
+              "descanso": 75,
+              "obs": "Sem carga no início; depois halteres."
             },
             {
               "ex": "mesa-flexora",
@@ -173,25 +183,32 @@
             {
               "ex": "abducao-maquina",
               "series": 3,
-              "reps": "15",
+              "reps": "15-20",
               "descanso": 45
             },
             {
-              "ex": "prancha",
-              "series": 3,
-              "reps": "30s",
-              "descanso": 30
+              "ex": "esteira-inclinada",
+              "series": 1,
+              "reps": "15-20 min",
+              "descanso": 0,
+              "obs": "Ao final do treino."
             }
           ]
         },
         {
           "id": "B",
-          "nome": "Treino B — Superiores",
+          "nome": "Treino B — Superiores e core",
           "exercicios": [
             {
               "ex": "puxada-frente",
               "series": 3,
-              "reps": "12",
+              "reps": "10-12",
+              "descanso": 60
+            },
+            {
+              "ex": "supino-halteres",
+              "series": 3,
+              "reps": "10-12",
               "descanso": 60
             },
             {
@@ -201,28 +218,29 @@
               "descanso": 60
             },
             {
-              "ex": "supino-inclinado-halteres",
+              "ex": "desenvolvimento-halteres",
               "series": 3,
               "reps": "10-12",
               "descanso": 60
             },
             {
-              "ex": "elevacao-lateral",
-              "series": 3,
+              "ex": "triceps-pulley",
+              "series": 2,
               "reps": "12-15",
               "descanso": 45
             },
             {
-              "ex": "triceps-pulley",
+              "ex": "prancha",
               "series": 3,
-              "reps": "12",
-              "descanso": 45
+              "reps": "30-40 s",
+              "descanso": 30
             },
             {
-              "ex": "rosca-martelo",
-              "series": 3,
-              "reps": "12",
-              "descanso": 45
+              "ex": "esteira-inclinada",
+              "series": 1,
+              "reps": "15 min",
+              "descanso": 0,
+              "obs": "Ao final do treino."
             }
           ]
         },
@@ -231,22 +249,23 @@
           "nome": "Treino C — Quadríceps e glúteos",
           "exercicios": [
             {
-              "ex": "agachamento-livre",
+              "ex": "agachamento-goblet",
               "series": 4,
-              "reps": "10",
+              "reps": "10-12",
               "descanso": 90
-            },
-            {
-              "ex": "afundo",
-              "series": 3,
-              "reps": "10 cada perna",
-              "descanso": 75
             },
             {
               "ex": "leg-press",
               "series": 3,
               "reps": "12",
-              "descanso": 75
+              "descanso": 75,
+              "obs": "Pés mais altos na plataforma = mais glúteo."
+            },
+            {
+              "ex": "afundo",
+              "series": 3,
+              "reps": "10 cada perna",
+              "descanso": 60
             },
             {
               "ex": "cadeira-extensora",
@@ -259,6 +278,103 @@
               "series": 3,
               "reps": "15",
               "descanso": 45
+            },
+            {
+              "ex": "esteira-inclinada",
+              "series": 1,
+              "reps": "15-20 min",
+              "descanso": 0,
+              "obs": "Ao final do treino."
+            }
+          ]
+        },
+        {
+          "id": "D",
+          "nome": "Treino D — Superiores e core (leve)",
+          "exercicios": [
+            {
+              "ex": "remada-serrote",
+              "series": 3,
+              "reps": "12 cada lado",
+              "descanso": 60
+            },
+            {
+              "ex": "elevacao-lateral",
+              "series": 3,
+              "reps": "12-15",
+              "descanso": 45
+            },
+            {
+              "ex": "rosca-martelo",
+              "series": 3,
+              "reps": "12",
+              "descanso": 45
+            },
+            {
+              "ex": "pallof-press",
+              "series": 3,
+              "reps": "10 cada lado",
+              "descanso": 45
+            },
+            {
+              "ex": "dead-bug",
+              "series": 3,
+              "reps": "10 cada lado",
+              "descanso": 30
+            },
+            {
+              "ex": "esteira-inclinada",
+              "series": 1,
+              "reps": "20 min",
+              "descanso": 0,
+              "obs": "Ao final do treino."
+            }
+          ]
+        },
+        {
+          "id": "E",
+          "nome": "Treino E — Glúteos e condicionamento",
+          "observacao": "Ritmo mais alto, descansos curtos.",
+          "exercicios": [
+            {
+              "ex": "kettlebell-swing",
+              "series": 4,
+              "reps": "15",
+              "descanso": 45,
+              "obs": "Movimento vem do quadril. Comece leve."
+            },
+            {
+              "ex": "elevacao-pelvica",
+              "series": 3,
+              "reps": "15",
+              "descanso": 45,
+              "obs": "Carga moderada, ritmo contínuo."
+            },
+            {
+              "ex": "gluteo-cabo",
+              "series": 3,
+              "reps": "12 cada perna",
+              "descanso": 45
+            },
+            {
+              "ex": "afundo",
+              "series": 3,
+              "reps": "12 cada perna",
+              "descanso": 45,
+              "obs": "Pode ser andando (passada)."
+            },
+            {
+              "ex": "abducao-maquina",
+              "series": 2,
+              "reps": "20",
+              "descanso": 30
+            },
+            {
+              "ex": "esteira-inclinada",
+              "series": 1,
+              "reps": "20-25 min",
+              "descanso": 0,
+              "obs": "Ao final do treino."
             }
           ]
         }

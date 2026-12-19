@@ -43,7 +43,7 @@
   "desenvolvimento-halteres": {
     "nome": "Desenvolvimento com halteres",
     "grupo": "Ombros",
-    "video": "",
+    "video": "https://youtube.com/shorts/AgBFYNWWQxg",
     "dicas": [
       "Coluna apoiada no banco",
       "Não trave os cotovelos no topo"
@@ -56,7 +56,7 @@
   "elevacao-lateral": {
     "nome": "Elevação lateral",
     "grupo": "Ombros",
-    "video": "",
+    "video": "https://youtube.com/shorts/yURmeIEl1Fg",
     "dicas": [
       "Suba até a altura dos ombros",
       "Sem balançar o tronco",
@@ -70,7 +70,7 @@
   "triceps-pulley": {
     "nome": "Tríceps no pulley (corda)",
     "grupo": "Tríceps",
-    "video": "",
+    "video": "https://youtube.com/shorts/VnFopAIGO7E",
     "dicas": [
       "Cotovelos colados ao corpo",
       "Abra a corda no final da extensão"
@@ -96,7 +96,7 @@
   "puxada-frente": {
     "nome": "Puxada frontal (pulldown)",
     "grupo": "Costas",
-    "video": "",
+    "video": "https://youtube.com/shorts/napkKHLxcnA",
     "dicas": [
       "Puxe a barra até o alto do peito",
       "Peito aberto, sem jogar o tronco para trás"
@@ -122,7 +122,7 @@
   "remada-baixa": {
     "nome": "Remada baixa (triângulo)",
     "grupo": "Costas",
-    "video": "",
+    "video": "https://youtube.com/shorts/qZ--JSsrpeU",
     "dicas": [
       "Tronco firme, sem balanço",
       "Junte as escápulas no final"
@@ -148,7 +148,7 @@
   "rosca-martelo": {
     "nome": "Rosca martelo",
     "grupo": "Bíceps",
-    "video": "",
+    "video": "https://youtube.com/shorts/RejYUX31uVo",
     "dicas": [
       "Pegada neutra (palmas uma para a outra)",
       "Sem balançar o tronco"
@@ -175,7 +175,7 @@
   "leg-press": {
     "nome": "Leg press 45°",
     "grupo": "Pernas",
-    "video": "",
+    "video": "https://youtube.com/shorts/EiltwxxREDc",
     "dicas": [
       "Lombar sempre encostada no banco",
       "Não trave os joelhos no final"
@@ -188,7 +188,7 @@
   "cadeira-extensora": {
     "nome": "Cadeira extensora",
     "grupo": "Quadríceps",
-    "video": "",
+    "video": "https://youtube.com/shorts/u68RNdfZymA",
     "dicas": [
       "Joelho alinhado ao eixo da máquina",
       "Segure 1 segundo no topo"
@@ -201,7 +201,7 @@
   "mesa-flexora": {
     "nome": "Mesa flexora",
     "grupo": "Posterior de coxa",
-    "video": "",
+    "video": "https://youtube.com/shorts/1GVBaYKn2cw",
     "dicas": [
       "Quadril colado no banco",
       "Volte devagar"
@@ -242,7 +242,7 @@
   "abducao-maquina": {
     "nome": "Cadeira abdutora",
     "grupo": "Glúteos",
-    "video": "",
+    "video": "https://youtube.com/shorts/RAWSZ9iIdfw",
     "dicas": [
       "Tronco levemente à frente foca mais o glúteo",
       "Controle a volta"
@@ -268,7 +268,7 @@
   "panturrilha-em-pe": {
     "nome": "Panturrilha em pé",
     "grupo": "Panturrilhas",
-    "video": "",
+    "video": "https://youtube.com/shorts/fVGkOlkOrnA",
     "dicas": [
       "Amplitude completa",
       "Pausa de 1 segundo no topo"
@@ -281,7 +281,7 @@
   "prancha": {
     "nome": "Prancha abdominal",
     "grupo": "Core",
-    "video": "",
+    "video": "https://youtube.com/shorts/Zex85qTPc4s",
     "dicas": [
       "Corpo alinhado da cabeça aos calcanhares",
       "Abdômen e glúteos contraídos"
@@ -483,6 +483,48 @@
     "fotos": [
       "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dead_Bug/0.jpg",
       "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dead_Bug/1.jpg"
+    ]
+  },
+  "agachamento-goblet": {
+    "nome": "Agachamento goblet",
+    "grupo": "Pernas / Glúteos",
+    "video": "https://youtube.com/shorts/jtlT3l7jD1M",
+    "fotos": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Goblet_Squat/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Goblet_Squat/1.jpg"
+    ],
+    "dicas": [
+      "Halter ou kettlebell junto ao peito",
+      "Desça entre as pernas, tronco ereto",
+      "Joelhos acompanham a ponta dos pés"
+    ]
+  },
+  "gluteo-cabo": {
+    "nome": "Glúteo no cabo (coice)",
+    "grupo": "Glúteos",
+    "video": "https://youtube.com/shorts/xGM6YEIXlJU",
+    "fotos": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Legged_Cable_Kickback/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Legged_Cable_Kickback/1.jpg"
+    ],
+    "dicas": [
+      "Tornozeleira no cabo baixo, tronco levemente inclinado",
+      "Leve a perna para trás sem arquear a lombar",
+      "Contraia o glúteo 1 s no final"
+    ]
+  },
+  "esteira-inclinada": {
+    "nome": "Caminhada na esteira inclinada",
+    "grupo": "Cardio",
+    "video": "https://youtube.com/shorts/L7hhanAI1bw",
+    "fotos": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Walking_Treadmill/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Walking_Treadmill/1.jpg"
+    ],
+    "dicas": [
+      "Inclinação 8–12%, velocidade 5–6 km/h",
+      "Não se segure no corrimão",
+      "Ritmo em que dá para falar frases curtas"
     ]
   }
 }
