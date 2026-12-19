@@ -1,0 +1,90 @@
+{
+  "supino-reto-barra": {
+    "nome": "Supino reto com barra", "grupo": "Peito", "video": "",
+    "dicas": ["Escápulas retraídas e pés firmes no chão", "Barra desce até a linha do mamilo", "Cotovelos a ~45° do tronco"]
+  },
+  "supino-inclinado-halteres": {
+    "nome": "Supino inclinado com halteres", "grupo": "Peito", "video": "",
+    "dicas": ["Banco entre 30° e 45°", "Desça controlando até alongar o peitoral", "Não bata os halteres no topo"]
+  },
+  "crucifixo-maquina": {
+    "nome": "Crucifixo na máquina (peck deck)", "grupo": "Peito", "video": "",
+    "dicas": ["Cotovelos levemente flexionados", "Contraia no centro por 1 segundo"]
+  },
+  "desenvolvimento-halteres": {
+    "nome": "Desenvolvimento com halteres", "grupo": "Ombros", "video": "",
+    "dicas": ["Coluna apoiada no banco", "Não trave os cotovelos no topo"]
+  },
+  "elevacao-lateral": {
+    "nome": "Elevação lateral", "grupo": "Ombros", "video": "",
+    "dicas": ["Suba até a altura dos ombros", "Sem balançar o tronco", "Cotovelos guiam o movimento"]
+  },
+  "triceps-pulley": {
+    "nome": "Tríceps no pulley (corda)", "grupo": "Tríceps", "video": "",
+    "dicas": ["Cotovelos colados ao corpo", "Abra a corda no final da extensão"]
+  },
+  "triceps-frances": {
+    "nome": "Tríceps francês com halter", "grupo": "Tríceps", "video": "",
+    "dicas": ["Cotovelos apontando para cima", "Desça atrás da cabeça com controle"]
+  },
+  "puxada-frente": {
+    "nome": "Puxada frontal (pulldown)", "grupo": "Costas", "video": "",
+    "dicas": ["Puxe a barra até o alto do peito", "Peito aberto, sem jogar o tronco para trás"]
+  },
+  "remada-curvada": {
+    "nome": "Remada curvada com barra", "grupo": "Costas", "video": "",
+    "dicas": ["Tronco inclinado ~45°, coluna neutra", "Puxe em direção ao umbigo"]
+  },
+  "remada-baixa": {
+    "nome": "Remada baixa (triângulo)", "grupo": "Costas", "video": "",
+    "dicas": ["Tronco firme, sem balanço", "Junte as escápulas no final"]
+  },
+  "rosca-direta": {
+    "nome": "Rosca direta com barra", "grupo": "Bíceps", "video": "",
+    "dicas": ["Cotovelos parados ao lado do corpo", "Desça devagar"]
+  },
+  "rosca-martelo": {
+    "nome": "Rosca martelo", "grupo": "Bíceps", "video": "",
+    "dicas": ["Pegada neutra (palmas uma para a outra)", "Sem balançar o tronco"]
+  },
+  "agachamento-livre": {
+    "nome": "Agachamento livre", "grupo": "Pernas", "video": "",
+    "dicas": ["Pés na largura dos ombros", "Joelhos acompanham a ponta dos pés", "Coluna neutra durante todo o movimento"]
+  },
+  "leg-press": {
+    "nome": "Leg press 45°", "grupo": "Pernas", "video": "",
+    "dicas": ["Lombar sempre encostada no banco", "Não trave os joelhos no final"]
+  },
+  "cadeira-extensora": {
+    "nome": "Cadeira extensora", "grupo": "Quadríceps", "video": "",
+    "dicas": ["Joelho alinhado ao eixo da máquina", "Segure 1 segundo no topo"]
+  },
+  "mesa-flexora": {
+    "nome": "Mesa flexora", "grupo": "Posterior de coxa", "video": "",
+    "dicas": ["Quadril colado no banco", "Volte devagar"]
+  },
+  "stiff": {
+    "nome": "Stiff com halteres", "grupo": "Posterior / Glúteos", "video": "",
+    "dicas": ["Joelhos levemente flexionados", "Leve o quadril para trás, coluna neutra", "Desça até sentir alongar o posterior"]
+  },
+  "elevacao-pelvica": {
+    "nome": "Elevação pélvica (hip thrust)", "grupo": "Glúteos", "video": "",
+    "dicas": ["Escápulas apoiadas no banco", "Queixo para dentro, olhar à frente", "Contraia o glúteo no topo"]
+  },
+  "abducao-maquina": {
+    "nome": "Cadeira abdutora", "grupo": "Glúteos", "video": "",
+    "dicas": ["Tronco levemente à frente foca mais o glúteo", "Controle a volta"]
+  },
+  "afundo": {
+    "nome": "Afundo (passada) com halteres", "grupo": "Pernas / Glúteos", "video": "",
+    "dicas": ["Passo largo, tronco ereto", "Joelho de trás desce em direção ao chão"]
+  },
+  "panturrilha-em-pe": {
+    "nome": "Panturrilha em pé", "grupo": "Panturrilhas", "video": "",
+    "dicas": ["Amplitude completa", "Pausa de 1 segundo no topo"]
+  },
+  "prancha": {
+    "nome": "Prancha abdominal", "grupo": "Core", "video": "",
+    "dicas": ["Corpo alinhado da cabeça aos calcanhares", "Abdômen e glúteos contraídos"]
+  }
+}

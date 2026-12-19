@@ -1,0 +1,1 @@
+Coloque aqui vídeos próprios (.mp4) e aponte em data/exercicios.json, ex.: "video": "videos/agachamento.mp4"

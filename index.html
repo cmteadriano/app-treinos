@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f1115">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Treinos">
+  <title>Treinos</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main id="app"><p class="carregando">Carregando…</p></main>
+
+  <div id="timer" class="timer oculto" role="status" aria-live="polite">
+    <span class="timer-rotulo">Descanso</span>
+    <strong id="timer-valor">0:00</strong>
+    <button id="timer-mais" class="btn-pequeno">+15s</button>
+    <button id="timer-pular" class="btn-pequeno">Pular</button>
+  </div>
+
+  <div id="modal" class="modal oculto" role="dialog" aria-modal="true">
+    <div class="modal-caixa">
+      <button id="modal-fechar" class="modal-fechar" aria-label="Fechar">✕</button>
+      <div id="modal-conteudo"></div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

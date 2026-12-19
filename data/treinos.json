@@ -1,0 +1,81 @@
+{
+  "_leia": "TREINOS DE EXEMPLO — substitua pelos treinos reais. 'ex' é a chave do exercício em exercicios.json; 'descanso' em segundos.",
+  "usuarios": [
+    {
+      "id": "adriano",
+      "nome": "Adriano",
+      "treinos": [
+        {
+          "id": "A", "nome": "Treino A — Peito, ombros e tríceps",
+          "exercicios": [
+            { "ex": "supino-reto-barra", "series": 4, "reps": "8-10", "descanso": 90 },
+            { "ex": "supino-inclinado-halteres", "series": 3, "reps": "10-12", "descanso": 75 },
+            { "ex": "crucifixo-maquina", "series": 3, "reps": "12-15", "descanso": 60 },
+            { "ex": "desenvolvimento-halteres", "series": 3, "reps": "10", "descanso": 75 },
+            { "ex": "elevacao-lateral", "series": 3, "reps": "12-15", "descanso": 45 },
+            { "ex": "triceps-pulley", "series": 3, "reps": "12", "descanso": 45 }
+          ]
+        },
+        {
+          "id": "B", "nome": "Treino B — Costas e bíceps",
+          "exercicios": [
+            { "ex": "puxada-frente", "series": 4, "reps": "10", "descanso": 75 },
+            { "ex": "remada-curvada", "series": 3, "reps": "8-10", "descanso": 90 },
+            { "ex": "remada-baixa", "series": 3, "reps": "12", "descanso": 60 },
+            { "ex": "rosca-direta", "series": 3, "reps": "10", "descanso": 60 },
+            { "ex": "rosca-martelo", "series": 3, "reps": "12", "descanso": 45 },
+            { "ex": "prancha", "series": 3, "reps": "40s", "descanso": 30 }
+          ]
+        },
+        {
+          "id": "C", "nome": "Treino C — Pernas",
+          "exercicios": [
+            { "ex": "agachamento-livre", "series": 4, "reps": "8-10", "descanso": 120 },
+            { "ex": "leg-press", "series": 3, "reps": "12", "descanso": 90 },
+            { "ex": "cadeira-extensora", "series": 3, "reps": "12-15", "descanso": 60 },
+            { "ex": "mesa-flexora", "series": 3, "reps": "12", "descanso": 60 },
+            { "ex": "stiff", "series": 3, "reps": "10", "descanso": 75 },
+            { "ex": "panturrilha-em-pe", "series": 4, "reps": "15", "descanso": 45 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "renata",
+      "nome": "Renata",
+      "treinos": [
+        {
+          "id": "A", "nome": "Treino A — Glúteos e posterior",
+          "exercicios": [
+            { "ex": "elevacao-pelvica", "series": 4, "reps": "10-12", "descanso": 90 },
+            { "ex": "stiff", "series": 3, "reps": "10-12", "descanso": 75 },
+            { "ex": "mesa-flexora", "series": 3, "reps": "12", "descanso": 60 },
+            { "ex": "abducao-maquina", "series": 3, "reps": "15", "descanso": 45 },
+            { "ex": "prancha", "series": 3, "reps": "30s", "descanso": 30 }
+          ]
+        },
+        {
+          "id": "B", "nome": "Treino B — Superiores",
+          "exercicios": [
+            { "ex": "puxada-frente", "series": 3, "reps": "12", "descanso": 60 },
+            { "ex": "remada-baixa", "series": 3, "reps": "12", "descanso": 60 },
+            { "ex": "supino-inclinado-halteres", "series": 3, "reps": "10-12", "descanso": 60 },
+            { "ex": "elevacao-lateral", "series": 3, "reps": "12-15", "descanso": 45 },
+            { "ex": "triceps-pulley", "series": 3, "reps": "12", "descanso": 45 },
+            { "ex": "rosca-martelo", "series": 3, "reps": "12", "descanso": 45 }
+          ]
+        },
+        {
+          "id": "C", "nome": "Treino C — Quadríceps e glúteos",
+          "exercicios": [
+            { "ex": "agachamento-livre", "series": 4, "reps": "10", "descanso": 90 },
+            { "ex": "afundo", "series": 3, "reps": "10 cada perna", "descanso": 75 },
+            { "ex": "leg-press", "series": 3, "reps": "12", "descanso": 75 },
+            { "ex": "cadeira-extensora", "series": 3, "reps": "15", "descanso": 45 },
+            { "ex": "panturrilha-em-pe", "series": 3, "reps": "15", "descanso": 45 }
+          ]
+        }
+      ]
+    }
+  ]
+}
