@@ -7,6 +7,10 @@
       "Escápulas retraídas e pés firmes no chão",
       "Barra desce até a linha do mamilo",
       "Cotovelos a ~45° do tronco"
+    ],
+    "fotos": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Bench_Press_-_Medium_Grip/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Bench_Press_-_Medium_Grip/1.jpg"
     ]
   },
   "supino-inclinado-halteres": {
@@ -17,6 +21,10 @@
       "Banco entre 30° e 45°",
       "Desça controlando até alongar o peitoral",
       "Não bata os halteres no topo"
+    ],
+    "fotos": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Dumbbell_Press/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Dumbbell_Press/1.jpg"
     ]
   },
   "crucifixo-maquina": {
@@ -26,6 +34,10 @@
     "dicas": [
       "Cotovelos levemente flexionados",
       "Contraia no centro por 1 segundo"
+    ],
+    "fotos": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butterfly/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butterfly/1.jpg"
     ]
   },
   "desenvolvimento-halteres": {
@@ -35,6 +47,10 @@
     "dicas": [
       "Coluna apoiada no banco",
       "Não trave os cotovelos no topo"
+    ],
+    "fotos": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Shoulder_Press/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Shoulder_Press/1.jpg"
     ]
   },
   "elevacao-lateral": {
@@ -45,6 +61,10 @@
       "Suba até a altura dos ombros",
       "Sem balançar o tronco",
       "Cotovelos guiam o movimento"
+    ],
+    "fotos": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Side_Lateral_Raise/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Side_Lateral_Raise/1.jpg"
     ]
   },
   "triceps-pulley": {
@@ -54,6 +74,10 @@
     "dicas": [
       "Cotovelos colados ao corpo",
       "Abra a corda no final da extensão"
+    ],
+    "fotos": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown_-_Rope_Attachment/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown_-_Rope_Attachment/1.jpg"
     ]
   },
   "triceps-frances": {
@@ -63,6 +87,10 @@
     "dicas": [
       "Cotovelos apontando para cima",
       "Desça atrás da cabeça com controle"
+    ],
+    "fotos": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Dumbbell_Triceps_Extension/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Dumbbell_Triceps_Extension/1.jpg"
     ]
   },
   "puxada-frente": {
@@ -72,6 +100,10 @@
     "dicas": [
       "Puxe a barra até o alto do peito",
       "Peito aberto, sem jogar o tronco para trás"
+    ],
+    "fotos": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Wide-Grip_Lat_Pulldown/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Wide-Grip_Lat_Pulldown/1.jpg"
     ]
   },
   "remada-curvada": {
@@ -81,6 +113,10 @@
     "dicas": [
       "Tronco inclinado ~45°, coluna neutra",
       "Puxe em direção ao umbigo"
+    ],
+    "fotos": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Barbell_Row/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Barbell_Row/1.jpg"
     ]
   },
   "remada-baixa": {
@@ -90,6 +126,10 @@
     "dicas": [
       "Tronco firme, sem balanço",
       "Junte as escápulas no final"
+    ],
+    "fotos": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Cable_Rows/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Cable_Rows/1.jpg"
     ]
   },
   "rosca-direta": {
@@ -99,6 +139,10 @@
     "dicas": [
       "Cotovelos parados ao lado do corpo",
       "Desça devagar"
+    ],
+    "fotos": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Curl/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Curl/1.jpg"
     ]
   },
   "rosca-martelo": {
@@ -108,6 +152,10 @@
     "dicas": [
       "Pegada neutra (palmas uma para a outra)",
       "Sem balançar o tronco"
+    ],
+    "fotos": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hammer_Curls/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hammer_Curls/1.jpg"
     ]
   },
   "agachamento-livre": {
@@ -118,6 +166,10 @@
       "Pés na largura dos ombros",
       "Joelhos acompanham a ponta dos pés",
       "Coluna neutra durante todo o movimento"
+    ],
+    "fotos": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Squat/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Squat/1.jpg"
     ]
   },
   "leg-press": {
@@ -127,6 +179,10 @@
     "dicas": [
       "Lombar sempre encostada no banco",
       "Não trave os joelhos no final"
+    ],
+    "fotos": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leg_Press/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leg_Press/1.jpg"
     ]
   },
   "cadeira-extensora": {
@@ -136,6 +192,10 @@
     "dicas": [
       "Joelho alinhado ao eixo da máquina",
       "Segure 1 segundo no topo"
+    ],
+    "fotos": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leg_Extensions/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leg_Extensions/1.jpg"
     ]
   },
   "mesa-flexora": {
@@ -145,6 +205,10 @@
     "dicas": [
       "Quadril colado no banco",
       "Volte devagar"
+    ],
+    "fotos": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Lying_Leg_Curls/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Lying_Leg_Curls/1.jpg"
     ]
   },
   "stiff": {
@@ -155,6 +219,10 @@
       "Joelhos levemente flexionados",
       "Leve o quadril para trás, coluna neutra",
       "Desça até sentir alongar o posterior"
+    ],
+    "fotos": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Stiff-Legged_Dumbbell_Deadlift/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Stiff-Legged_Dumbbell_Deadlift/1.jpg"
     ]
   },
   "elevacao-pelvica": {
@@ -165,6 +233,10 @@
       "Escápulas apoiadas no banco",
       "Queixo para dentro, olhar à frente",
       "Contraia o glúteo no topo"
+    ],
+    "fotos": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Hip_Thrust/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Hip_Thrust/1.jpg"
     ]
   },
   "abducao-maquina": {
@@ -174,6 +246,10 @@
     "dicas": [
       "Tronco levemente à frente foca mais o glúteo",
       "Controle a volta"
+    ],
+    "fotos": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Thigh_Abductor/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Thigh_Abductor/1.jpg"
     ]
   },
   "afundo": {
@@ -183,6 +259,10 @@
     "dicas": [
       "Passo largo, tronco ereto",
       "Joelho de trás desce em direção ao chão"
+    ],
+    "fotos": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Lunges/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Lunges/1.jpg"
     ]
   },
   "panturrilha-em-pe": {
@@ -192,6 +272,10 @@
     "dicas": [
       "Amplitude completa",
       "Pausa de 1 segundo no topo"
+    ],
+    "fotos": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Calf_Raises/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Calf_Raises/1.jpg"
     ]
   },
   "prancha": {
@@ -201,6 +285,10 @@
     "dicas": [
       "Corpo alinhado da cabeça aos calcanhares",
       "Abdômen e glúteos contraídos"
+    ],
+    "fotos": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plank/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plank/1.jpg"
     ]
   },
   "terra-romeno": {
@@ -211,6 +299,10 @@
       "Quadril vai para trás, joelhos levemente flexionados",
       "Barra rente às coxas, coluna neutra",
       "Desça até sentir o posterior alongar (abaixo do joelho)"
+    ],
+    "fotos": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Romanian_Deadlift/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Romanian_Deadlift/1.jpg"
     ]
   },
   "agachamento-frontal": {
@@ -221,6 +313,10 @@
       "Cotovelos altos, barra apoiada nos ombros",
       "Tronco o mais vertical possível",
       "Se o punho limitar, use pegada cruzada ou faça goblet"
+    ],
+    "fotos": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Front_Barbell_Squat/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Front_Barbell_Squat/1.jpg"
     ]
   },
   "barra-fixa": {
@@ -231,6 +327,10 @@
       "Comece pendurado com braços estendidos",
       "Puxe os cotovelos para baixo e para trás, peito à barra",
       "Sem balanço; use elástico se não completar as reps"
+    ],
+    "fotos": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pullups/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pullups/1.jpg"
     ]
   },
   "remada-serrote": {
@@ -241,6 +341,10 @@
       "Mão e joelho apoiados no banco, coluna neutra",
       "Puxe o halter em direção ao quadril",
       "Não gire o tronco"
+    ],
+    "fotos": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Dumbbell_Row/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Dumbbell_Row/1.jpg"
     ]
   },
   "pallof-press": {
@@ -251,6 +355,10 @@
       "De lado para a polia/elástico, braços no peito",
       "Empurre à frente e segure 2 s sem deixar o tronco girar",
       "Faça os dois lados"
+    ],
+    "fotos": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pallof_Press/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pallof_Press/1.jpg"
     ]
   },
   "farmer-walk": {
@@ -261,6 +369,10 @@
       "Halteres ou kettlebells pesados, um em cada mão",
       "Peito aberto, ombros para baixo, passos curtos",
       "Não deixe o tronco inclinar para os lados"
+    ],
+    "fotos": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Farmers_Walk/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Farmers_Walk/1.jpg"
     ]
   },
   "kettlebell-swing": {
@@ -271,6 +383,10 @@
       "É uma dobradiça de quadril, não um agachamento",
       "Explosão do quadril projeta o kettlebell; braços só guiam",
       "No topo: glúteo contraído, corpo alinhado"
+    ],
+    "fotos": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Kettlebell_Swings/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Kettlebell_Swings/1.jpg"
     ]
   },
   "agachamento-bulgaro": {
@@ -281,6 +397,10 @@
       "Pé de trás apoiado no banco",
       "Desça reto, joelho da frente alinhado com o pé",
       "Halteres nas mãos quando ficar fácil"
+    ],
+    "fotos": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Split_Squat_with_Dumbbells/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Split_Squat_with_Dumbbells/1.jpg"
     ]
   },
   "supino-halteres": {
@@ -291,6 +411,10 @@
       "Escápulas retraídas, pés firmes",
       "Desça até a linha do peito controlando",
       "Útil para enquadrar e empurrar no jiu-jitsu"
+    ],
+    "fotos": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/1.jpg"
     ]
   },
   "suspensao-toalha": {
@@ -311,6 +435,10 @@
       "Comece leve: domine a sequência sem carga",
       "Olhar sempre no kettlebell, braço travado",
       "Movimento lento; lembra a levantada técnica do jiu-jitsu"
+    ],
+    "fotos": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Kettlebell_Turkish_Get-Up_Squat_style/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Kettlebell_Turkish_Get-Up_Squat_style/1.jpg"
     ]
   },
   "prancha-copenhagen": {
@@ -351,6 +479,10 @@
       "Lombar colada no chão o tempo todo",
       "Estenda braço e perna opostos devagar",
       "Expire ao estender"
+    ],
+    "fotos": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dead_Bug/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dead_Bug/1.jpg"
     ]
   }
 }

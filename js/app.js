@@ -176,32 +176,62 @@ function idYouTube(url) {
   return m ? m[1] : null;
 }
 
-function htmlVideo(ex) {
+function slideVideo(ex) {
   const v = (ex.video || '').trim();
   const yt = idYouTube(v);
   const vertical = /\/shorts\//.test(v) || ex.vertical;
   if (yt) {
-    const params = `rel=0&playsinline=1&autoplay=1&modestbranding=1${vertical ? '&loop=1&playlist=' + yt : ''}${ex.inicio ? '&start=' + ex.inicio : ''}`;
-    return `<div class="video ${vertical ? 'vertical' : ''}">
-      <iframe src="https://www.youtube-nocookie.com/embed/${yt}?${params}" title="${esc(ex.nome)}"
-        allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
-      <p class="suave link-yt"><a href="https://www.youtube.com/watch?v=${yt}" target="_blank" rel="noopener">Não carregou? Abrir no YouTube ›</a></p>`;
+    const params = `rel=0&playsinline=1&autoplay=1&modestbranding=1&enablejsapi=1${vertical ? '&loop=1&playlist=' + yt : ''}${ex.inicio ? '&start=' + ex.inicio : ''}`;
+    return {
+      html: `<div class="video ${vertical ? 'vertical' : ''}">
+        <iframe id="player" src="https://www.youtube-nocookie.com/embed/${yt}?${params}" title="${esc(ex.nome)}"
+          allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`,
+      rodape: `<a href="https://www.youtube.com/watch?v=${yt}" target="_blank" rel="noopener">Vídeo não carregou? Abrir no YouTube ›</a>`,
+    };
   }
   if (/\.(mp4|webm|mov)$/i.test(v)) {
-    return `<div class="video ${vertical ? 'vertical' : ''}"><video src="${esc(v)}" controls playsinline loop preload="metadata"></video></div>`;
+    return { html: `<div class="video ${vertical ? 'vertical' : ''}"><video id="player" src="${esc(v)}" controls playsinline loop autoplay muted preload="metadata"></video></div>`, rodape: '' };
   }
   const busca = 'https://www.youtube.com/results?search_query=' + encodeURIComponent('como fazer ' + ex.nome + ' execução correta');
-  return `<div class="sem-video">Vídeo ainda não cadastrado.<br><a href="${busca}" target="_blank" rel="noopener">Buscar no YouTube ›</a></div>`;
+  return { html: `<div class="sem-video">Vídeo ainda não cadastrado.<br><a href="${busca}" target="_blank" rel="noopener">Buscar no YouTube ›</a></div>`, rodape: '' };
+}
+
+function pausarVideo() {
+  const p = $('#player');
+  if (!p) return;
+  if (p.tagName === 'VIDEO') p.pause();
+  else p.contentWindow?.postMessage(JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }), '*');
 }
 
 function abrirVideo(id) {
   const ex = exercicio(id);
+  const vid = slideVideo(ex);
+  const fotos = ex.fotos || [];
+  const rotulos = ['Vídeo', ...fotos.map((_, i) => fotos.length === 2 ? (i ? 'Fim' : 'Início') : 'Foto ' + (i + 1))];
   $('#modal-conteudo').innerHTML = `
-    ${htmlVideo(ex)}
+    <div class="carrossel" id="carrossel">
+      <div class="slide">${vid.html}</div>
+      ${fotos.map((f, i) => `<div class="slide"><img src="${esc(f)}" alt="${esc(ex.nome)} — ${rotulos[i + 1]}" loading="lazy"
+          onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'sem-video',textContent:'Foto indisponível sem internet.'}))"></div>`).join('')}
+    </div>
+    ${fotos.length ? `<div class="pontos">${rotulos.map((r, i) => `<button data-slide="${i}" class="${i ? '' : 'ativo'}">${r}</button>`).join('')}</div>
+      <p class="suave credito">Passe para o lado para ver as fotos · fotos: free-exercise-db</p>` : ''}
+    ${vid.rodape ? `<p class="suave link-yt">${vid.rodape}</p>` : ''}
     <h2>${esc(ex.nome)}</h2>
     ${ex.grupo ? `<p class="suave">${esc(ex.grupo)}</p>` : ''}
     ${ex.dicas?.length ? `<ul class="dicas">${ex.dicas.map(d => `<li>${esc(d)}</li>`).join('')}</ul>` : ''}`;
   $('#modal').classList.remove('oculto');
+
+  const car = $('#carrossel');
+  let atual = 0;
+  const marcar = i => {
+    if (i === atual) return;
+    if (atual === 0) pausarVideo();
+    atual = i;
+    document.querySelectorAll('[data-slide]').forEach(b => b.classList.toggle('ativo', +b.dataset.slide === i));
+  };
+  car.addEventListener('scroll', () => marcar(Math.round(car.scrollLeft / car.clientWidth)), { passive: true });
+  document.querySelectorAll('[data-slide]').forEach(b => b.onclick = () => car.scrollTo({ left: +b.dataset.slide * car.clientWidth, behavior: 'smooth' }));
 }
 function fecharModal() { $('#modal').classList.add('oculto'); $('#modal-conteudo').innerHTML = ''; }
 $('#modal-fechar').onclick = fecharModal;
