@@ -289,7 +289,8 @@
     "fotos": [
       "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plank/0.jpg",
       "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plank/1.jpg"
-    ]
+    ],
+    "semCarga": true
   },
   "terra-romeno": {
     "nome": "Levantamento terra romeno (RDL)",
@@ -425,7 +426,8 @@
       "Passe duas toalhas na barra e segure como se fosse a gola",
       "Ombros ativos, sem relaxar totalmente",
       "Segure o máximo com boa forma"
-    ]
+    ],
+    "semCarga": true
   },
   "turkish-get-up": {
     "nome": "Turkish get-up (levantamento turco)",
@@ -449,7 +451,8 @@
       "Comece com o joelho apoiado no banco (nível 1)",
       "Quadril alto, corpo alinhado",
       "Adutor forte ajuda a fechar a guarda e evita lesões na virilha"
-    ]
+    ],
+    "semCarga": true
   },
   "landmine-press": {
     "nome": "Landmine press unilateral",
@@ -469,7 +472,8 @@
       "Jogue o quadril para trás e para baixo como no sprawl",
       "Volte explosivo para cima",
       "Ritmo forte, técnica limpa"
-    ]
+    ],
+    "semCarga": true
   },
   "dead-bug": {
     "nome": "Dead bug",
@@ -483,7 +487,8 @@
     "fotos": [
       "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dead_Bug/0.jpg",
       "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dead_Bug/1.jpg"
-    ]
+    ],
+    "semCarga": true
   },
   "agachamento-goblet": {
     "nome": "Agachamento goblet",
@@ -525,6 +530,7 @@
       "Inclinação 8–12%, velocidade 5–6 km/h",
       "Não se segure no corrimão",
       "Ritmo em que dá para falar frases curtas"
-    ]
+    ],
+    "semCarga": true
   }
 }
