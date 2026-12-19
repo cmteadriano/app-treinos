@@ -1,90 +1,356 @@
 {
   "supino-reto-barra": {
-    "nome": "Supino reto com barra", "grupo": "Peito", "video": "",
-    "dicas": ["Escápulas retraídas e pés firmes no chão", "Barra desce até a linha do mamilo", "Cotovelos a ~45° do tronco"]
+    "nome": "Supino reto com barra",
+    "grupo": "Peito",
+    "video": "",
+    "dicas": [
+      "Escápulas retraídas e pés firmes no chão",
+      "Barra desce até a linha do mamilo",
+      "Cotovelos a ~45° do tronco"
+    ]
   },
   "supino-inclinado-halteres": {
-    "nome": "Supino inclinado com halteres", "grupo": "Peito", "video": "",
-    "dicas": ["Banco entre 30° e 45°", "Desça controlando até alongar o peitoral", "Não bata os halteres no topo"]
+    "nome": "Supino inclinado com halteres",
+    "grupo": "Peito",
+    "video": "",
+    "dicas": [
+      "Banco entre 30° e 45°",
+      "Desça controlando até alongar o peitoral",
+      "Não bata os halteres no topo"
+    ]
   },
   "crucifixo-maquina": {
-    "nome": "Crucifixo na máquina (peck deck)", "grupo": "Peito", "video": "",
-    "dicas": ["Cotovelos levemente flexionados", "Contraia no centro por 1 segundo"]
+    "nome": "Crucifixo na máquina (peck deck)",
+    "grupo": "Peito",
+    "video": "",
+    "dicas": [
+      "Cotovelos levemente flexionados",
+      "Contraia no centro por 1 segundo"
+    ]
   },
   "desenvolvimento-halteres": {
-    "nome": "Desenvolvimento com halteres", "grupo": "Ombros", "video": "",
-    "dicas": ["Coluna apoiada no banco", "Não trave os cotovelos no topo"]
+    "nome": "Desenvolvimento com halteres",
+    "grupo": "Ombros",
+    "video": "",
+    "dicas": [
+      "Coluna apoiada no banco",
+      "Não trave os cotovelos no topo"
+    ]
   },
   "elevacao-lateral": {
-    "nome": "Elevação lateral", "grupo": "Ombros", "video": "",
-    "dicas": ["Suba até a altura dos ombros", "Sem balançar o tronco", "Cotovelos guiam o movimento"]
+    "nome": "Elevação lateral",
+    "grupo": "Ombros",
+    "video": "",
+    "dicas": [
+      "Suba até a altura dos ombros",
+      "Sem balançar o tronco",
+      "Cotovelos guiam o movimento"
+    ]
   },
   "triceps-pulley": {
-    "nome": "Tríceps no pulley (corda)", "grupo": "Tríceps", "video": "",
-    "dicas": ["Cotovelos colados ao corpo", "Abra a corda no final da extensão"]
+    "nome": "Tríceps no pulley (corda)",
+    "grupo": "Tríceps",
+    "video": "",
+    "dicas": [
+      "Cotovelos colados ao corpo",
+      "Abra a corda no final da extensão"
+    ]
   },
   "triceps-frances": {
-    "nome": "Tríceps francês com halter", "grupo": "Tríceps", "video": "",
-    "dicas": ["Cotovelos apontando para cima", "Desça atrás da cabeça com controle"]
+    "nome": "Tríceps francês com halter",
+    "grupo": "Tríceps",
+    "video": "",
+    "dicas": [
+      "Cotovelos apontando para cima",
+      "Desça atrás da cabeça com controle"
+    ]
   },
   "puxada-frente": {
-    "nome": "Puxada frontal (pulldown)", "grupo": "Costas", "video": "",
-    "dicas": ["Puxe a barra até o alto do peito", "Peito aberto, sem jogar o tronco para trás"]
+    "nome": "Puxada frontal (pulldown)",
+    "grupo": "Costas",
+    "video": "",
+    "dicas": [
+      "Puxe a barra até o alto do peito",
+      "Peito aberto, sem jogar o tronco para trás"
+    ]
   },
   "remada-curvada": {
-    "nome": "Remada curvada com barra", "grupo": "Costas", "video": "",
-    "dicas": ["Tronco inclinado ~45°, coluna neutra", "Puxe em direção ao umbigo"]
+    "nome": "Remada curvada com barra",
+    "grupo": "Costas",
+    "video": "https://youtube.com/shorts/3gFg5Seb0WU",
+    "dicas": [
+      "Tronco inclinado ~45°, coluna neutra",
+      "Puxe em direção ao umbigo"
+    ]
   },
   "remada-baixa": {
-    "nome": "Remada baixa (triângulo)", "grupo": "Costas", "video": "",
-    "dicas": ["Tronco firme, sem balanço", "Junte as escápulas no final"]
+    "nome": "Remada baixa (triângulo)",
+    "grupo": "Costas",
+    "video": "",
+    "dicas": [
+      "Tronco firme, sem balanço",
+      "Junte as escápulas no final"
+    ]
   },
   "rosca-direta": {
-    "nome": "Rosca direta com barra", "grupo": "Bíceps", "video": "",
-    "dicas": ["Cotovelos parados ao lado do corpo", "Desça devagar"]
+    "nome": "Rosca direta com barra",
+    "grupo": "Bíceps",
+    "video": "",
+    "dicas": [
+      "Cotovelos parados ao lado do corpo",
+      "Desça devagar"
+    ]
   },
   "rosca-martelo": {
-    "nome": "Rosca martelo", "grupo": "Bíceps", "video": "",
-    "dicas": ["Pegada neutra (palmas uma para a outra)", "Sem balançar o tronco"]
+    "nome": "Rosca martelo",
+    "grupo": "Bíceps",
+    "video": "",
+    "dicas": [
+      "Pegada neutra (palmas uma para a outra)",
+      "Sem balançar o tronco"
+    ]
   },
   "agachamento-livre": {
-    "nome": "Agachamento livre", "grupo": "Pernas", "video": "",
-    "dicas": ["Pés na largura dos ombros", "Joelhos acompanham a ponta dos pés", "Coluna neutra durante todo o movimento"]
+    "nome": "Agachamento livre",
+    "grupo": "Pernas",
+    "video": "",
+    "dicas": [
+      "Pés na largura dos ombros",
+      "Joelhos acompanham a ponta dos pés",
+      "Coluna neutra durante todo o movimento"
+    ]
   },
   "leg-press": {
-    "nome": "Leg press 45°", "grupo": "Pernas", "video": "",
-    "dicas": ["Lombar sempre encostada no banco", "Não trave os joelhos no final"]
+    "nome": "Leg press 45°",
+    "grupo": "Pernas",
+    "video": "",
+    "dicas": [
+      "Lombar sempre encostada no banco",
+      "Não trave os joelhos no final"
+    ]
   },
   "cadeira-extensora": {
-    "nome": "Cadeira extensora", "grupo": "Quadríceps", "video": "",
-    "dicas": ["Joelho alinhado ao eixo da máquina", "Segure 1 segundo no topo"]
+    "nome": "Cadeira extensora",
+    "grupo": "Quadríceps",
+    "video": "",
+    "dicas": [
+      "Joelho alinhado ao eixo da máquina",
+      "Segure 1 segundo no topo"
+    ]
   },
   "mesa-flexora": {
-    "nome": "Mesa flexora", "grupo": "Posterior de coxa", "video": "",
-    "dicas": ["Quadril colado no banco", "Volte devagar"]
+    "nome": "Mesa flexora",
+    "grupo": "Posterior de coxa",
+    "video": "",
+    "dicas": [
+      "Quadril colado no banco",
+      "Volte devagar"
+    ]
   },
   "stiff": {
-    "nome": "Stiff com halteres", "grupo": "Posterior / Glúteos", "video": "",
-    "dicas": ["Joelhos levemente flexionados", "Leve o quadril para trás, coluna neutra", "Desça até sentir alongar o posterior"]
+    "nome": "Stiff com halteres",
+    "grupo": "Posterior / Glúteos",
+    "video": "",
+    "dicas": [
+      "Joelhos levemente flexionados",
+      "Leve o quadril para trás, coluna neutra",
+      "Desça até sentir alongar o posterior"
+    ]
   },
   "elevacao-pelvica": {
-    "nome": "Elevação pélvica (hip thrust)", "grupo": "Glúteos", "video": "",
-    "dicas": ["Escápulas apoiadas no banco", "Queixo para dentro, olhar à frente", "Contraia o glúteo no topo"]
+    "nome": "Elevação pélvica (hip thrust)",
+    "grupo": "Glúteos",
+    "video": "https://youtube.com/shorts/7ixm_RdUTmo",
+    "dicas": [
+      "Escápulas apoiadas no banco",
+      "Queixo para dentro, olhar à frente",
+      "Contraia o glúteo no topo"
+    ]
   },
   "abducao-maquina": {
-    "nome": "Cadeira abdutora", "grupo": "Glúteos", "video": "",
-    "dicas": ["Tronco levemente à frente foca mais o glúteo", "Controle a volta"]
+    "nome": "Cadeira abdutora",
+    "grupo": "Glúteos",
+    "video": "",
+    "dicas": [
+      "Tronco levemente à frente foca mais o glúteo",
+      "Controle a volta"
+    ]
   },
   "afundo": {
-    "nome": "Afundo (passada) com halteres", "grupo": "Pernas / Glúteos", "video": "",
-    "dicas": ["Passo largo, tronco ereto", "Joelho de trás desce em direção ao chão"]
+    "nome": "Afundo (passada) com halteres",
+    "grupo": "Pernas / Glúteos",
+    "video": "https://youtube.com/shorts/XKbZF4JR5Go",
+    "dicas": [
+      "Passo largo, tronco ereto",
+      "Joelho de trás desce em direção ao chão"
+    ]
   },
   "panturrilha-em-pe": {
-    "nome": "Panturrilha em pé", "grupo": "Panturrilhas", "video": "",
-    "dicas": ["Amplitude completa", "Pausa de 1 segundo no topo"]
+    "nome": "Panturrilha em pé",
+    "grupo": "Panturrilhas",
+    "video": "",
+    "dicas": [
+      "Amplitude completa",
+      "Pausa de 1 segundo no topo"
+    ]
   },
   "prancha": {
-    "nome": "Prancha abdominal", "grupo": "Core", "video": "",
-    "dicas": ["Corpo alinhado da cabeça aos calcanhares", "Abdômen e glúteos contraídos"]
+    "nome": "Prancha abdominal",
+    "grupo": "Core",
+    "video": "",
+    "dicas": [
+      "Corpo alinhado da cabeça aos calcanhares",
+      "Abdômen e glúteos contraídos"
+    ]
+  },
+  "terra-romeno": {
+    "nome": "Levantamento terra romeno (RDL)",
+    "grupo": "Posterior / Glúteos / Lombar",
+    "video": "https://youtube.com/shorts/HSk9so5mwg0",
+    "dicas": [
+      "Quadril vai para trás, joelhos levemente flexionados",
+      "Barra rente às coxas, coluna neutra",
+      "Desça até sentir o posterior alongar (abaixo do joelho)"
+    ]
+  },
+  "agachamento-frontal": {
+    "nome": "Agachamento frontal com barra",
+    "grupo": "Pernas / Core",
+    "video": "https://youtube.com/shorts/pYIpBFnong0",
+    "dicas": [
+      "Cotovelos altos, barra apoiada nos ombros",
+      "Tronco o mais vertical possível",
+      "Se o punho limitar, use pegada cruzada ou faça goblet"
+    ]
+  },
+  "barra-fixa": {
+    "nome": "Barra fixa",
+    "grupo": "Costas / Pegada",
+    "video": "https://youtube.com/shorts/qT_6_B4trdo",
+    "dicas": [
+      "Comece pendurado com braços estendidos",
+      "Puxe os cotovelos para baixo e para trás, peito à barra",
+      "Sem balanço; use elástico se não completar as reps"
+    ]
+  },
+  "remada-serrote": {
+    "nome": "Remada unilateral com halter (serrote)",
+    "grupo": "Costas",
+    "video": "https://youtube.com/shorts/mjFIZX68F_8",
+    "dicas": [
+      "Mão e joelho apoiados no banco, coluna neutra",
+      "Puxe o halter em direção ao quadril",
+      "Não gire o tronco"
+    ]
+  },
+  "pallof-press": {
+    "nome": "Pallof press (antirrotação)",
+    "grupo": "Core",
+    "video": "https://youtube.com/shorts/aqh6L6s3ZhI",
+    "dicas": [
+      "De lado para a polia/elástico, braços no peito",
+      "Empurre à frente e segure 2 s sem deixar o tronco girar",
+      "Faça os dois lados"
+    ]
+  },
+  "farmer-walk": {
+    "nome": "Caminhada do fazendeiro (farmer walk)",
+    "grupo": "Pegada / Core / Trapézio",
+    "video": "https://youtube.com/shorts/JVkZlgdmYIM",
+    "dicas": [
+      "Halteres ou kettlebells pesados, um em cada mão",
+      "Peito aberto, ombros para baixo, passos curtos",
+      "Não deixe o tronco inclinar para os lados"
+    ]
+  },
+  "kettlebell-swing": {
+    "nome": "Kettlebell swing",
+    "grupo": "Potência de quadril",
+    "video": "https://youtube.com/shorts/C_5S5c39624",
+    "dicas": [
+      "É uma dobradiça de quadril, não um agachamento",
+      "Explosão do quadril projeta o kettlebell; braços só guiam",
+      "No topo: glúteo contraído, corpo alinhado"
+    ]
+  },
+  "agachamento-bulgaro": {
+    "nome": "Agachamento búlgaro",
+    "grupo": "Pernas / Glúteos",
+    "video": "https://youtube.com/shorts/ZpIMkV6cf7c",
+    "dicas": [
+      "Pé de trás apoiado no banco",
+      "Desça reto, joelho da frente alinhado com o pé",
+      "Halteres nas mãos quando ficar fácil"
+    ]
+  },
+  "supino-halteres": {
+    "nome": "Supino reto com halteres",
+    "grupo": "Peito / Ombros / Tríceps",
+    "video": "https://www.youtube.com/watch?v=Cjh2fIMQHk0",
+    "dicas": [
+      "Escápulas retraídas, pés firmes",
+      "Desça até a linha do peito controlando",
+      "Útil para enquadrar e empurrar no jiu-jitsu"
+    ]
+  },
+  "suspensao-toalha": {
+    "nome": "Suspensão na barra com toalha",
+    "grupo": "Pegada (gi)",
+    "video": "https://youtube.com/shorts/tc9LgWtY31s",
+    "dicas": [
+      "Passe duas toalhas na barra e segure como se fosse a gola",
+      "Ombros ativos, sem relaxar totalmente",
+      "Segure o máximo com boa forma"
+    ]
+  },
+  "turkish-get-up": {
+    "nome": "Turkish get-up (levantamento turco)",
+    "grupo": "Ombros / Core / Transições",
+    "video": "https://youtube.com/shorts/pO1OgmjhUYE",
+    "dicas": [
+      "Comece leve: domine a sequência sem carga",
+      "Olhar sempre no kettlebell, braço travado",
+      "Movimento lento; lembra a levantada técnica do jiu-jitsu"
+    ]
+  },
+  "prancha-copenhagen": {
+    "nome": "Prancha Copenhagen",
+    "grupo": "Adutores / Core",
+    "video": "https://youtube.com/shorts/or4nTs2_FLY",
+    "dicas": [
+      "Comece com o joelho apoiado no banco (nível 1)",
+      "Quadril alto, corpo alinhado",
+      "Adutor forte ajuda a fechar a guarda e evita lesões na virilha"
+    ]
+  },
+  "landmine-press": {
+    "nome": "Landmine press unilateral",
+    "grupo": "Ombros / Core",
+    "video": "https://www.youtube.com/watch?v=qFXojXa-RCU",
+    "dicas": [
+      "Ponta da barra num canto ou suporte de landmine",
+      "Empurre para cima e à frente sem girar o tronco",
+      "Alternativa: desenvolvimento unilateral com halter, meio-ajoelhado"
+    ]
+  },
+  "sprawl-burpee": {
+    "nome": "Burpee com sprawl",
+    "grupo": "Condicionamento",
+    "video": "https://youtube.com/shorts/sCqoxQQG_yE",
+    "dicas": [
+      "Jogue o quadril para trás e para baixo como no sprawl",
+      "Volte explosivo para cima",
+      "Ritmo forte, técnica limpa"
+    ]
+  },
+  "dead-bug": {
+    "nome": "Dead bug",
+    "grupo": "Core",
+    "video": "https://youtube.com/shorts/2iUMAPaQ_4M",
+    "dicas": [
+      "Lombar colada no chão o tempo todo",
+      "Estenda braço e perna opostos devagar",
+      "Expire ao estender"
+    ]
   }
 }

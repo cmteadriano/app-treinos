@@ -1,41 +1,145 @@
 {
-  "_leia": "TREINOS DE EXEMPLO — substitua pelos treinos reais. 'ex' é a chave do exercício em exercicios.json; 'descanso' em segundos.",
+  "_leia": "Treino do Adriano: real (foco jiu-jitsu). Treino da Renata: EXEMPLO — substituir. 'ex' = chave em exercicios.json; 'descanso' em segundos.",
   "usuarios": [
     {
       "id": "adriano",
       "nome": "Adriano",
+      "observacao": "Foco: força, potência, pegada e core para o jiu-jitsu. Aqueça 5–8 min (mobilidade de quadril e ombros + 1–2 séries leves do 1º exercício). Nos exercícios pesados, pare 1–2 reps antes da falha. Completou todas as reps com boa técnica? Aumente a carga na próxima. Não faça treino pesado de pernas no dia anterior ao jiu-jitsu.",
       "treinos": [
         {
-          "id": "A", "nome": "Treino A — Peito, ombros e tríceps",
+          "id": "A",
+          "nome": "Treino A — Força (quadril e puxada)",
+          "observacao": "Força máxima com técnica limpa. Descansos completos.",
           "exercicios": [
-            { "ex": "supino-reto-barra", "series": 4, "reps": "8-10", "descanso": 90 },
-            { "ex": "supino-inclinado-halteres", "series": 3, "reps": "10-12", "descanso": 75 },
-            { "ex": "crucifixo-maquina", "series": 3, "reps": "12-15", "descanso": 60 },
-            { "ex": "desenvolvimento-halteres", "series": 3, "reps": "10", "descanso": 75 },
-            { "ex": "elevacao-lateral", "series": 3, "reps": "12-15", "descanso": 45 },
-            { "ex": "triceps-pulley", "series": 3, "reps": "12", "descanso": 45 }
+            {
+              "ex": "terra-romeno",
+              "series": 4,
+              "reps": "6-8",
+              "descanso": 120
+            },
+            {
+              "ex": "agachamento-frontal",
+              "series": 4,
+              "reps": "6",
+              "descanso": 120,
+              "obs": "Se o punho limitar, troque por agachamento goblet."
+            },
+            {
+              "ex": "barra-fixa",
+              "series": 4,
+              "reps": "5-8",
+              "descanso": 90,
+              "obs": "Sem completar 5? Use elástico ou puxada frontal."
+            },
+            {
+              "ex": "remada-serrote",
+              "series": 3,
+              "reps": "10 cada lado",
+              "descanso": 60
+            },
+            {
+              "ex": "pallof-press",
+              "series": 3,
+              "reps": "10 cada lado",
+              "descanso": 45
+            },
+            {
+              "ex": "farmer-walk",
+              "series": 3,
+              "reps": "30-40 m",
+              "descanso": 75,
+              "obs": "Carga pesada: é treino de pegada."
+            }
           ]
         },
         {
-          "id": "B", "nome": "Treino B — Costas e bíceps",
+          "id": "B",
+          "nome": "Treino B — Potência e pegada",
+          "observacao": "Movimentos explosivos no início, enquanto está descansado.",
           "exercicios": [
-            { "ex": "puxada-frente", "series": 4, "reps": "10", "descanso": 75 },
-            { "ex": "remada-curvada", "series": 3, "reps": "8-10", "descanso": 90 },
-            { "ex": "remada-baixa", "series": 3, "reps": "12", "descanso": 60 },
-            { "ex": "rosca-direta", "series": 3, "reps": "10", "descanso": 60 },
-            { "ex": "rosca-martelo", "series": 3, "reps": "12", "descanso": 45 },
-            { "ex": "prancha", "series": 3, "reps": "40s", "descanso": 30 }
+            {
+              "ex": "kettlebell-swing",
+              "series": 5,
+              "reps": "10",
+              "descanso": 60,
+              "obs": "Explosivo. Pare a série se a velocidade cair."
+            },
+            {
+              "ex": "agachamento-bulgaro",
+              "series": 3,
+              "reps": "8 cada perna",
+              "descanso": 75
+            },
+            {
+              "ex": "supino-halteres",
+              "series": 3,
+              "reps": "8-10",
+              "descanso": 90
+            },
+            {
+              "ex": "suspensao-toalha",
+              "series": 3,
+              "reps": "20-40 s",
+              "descanso": 60
+            },
+            {
+              "ex": "turkish-get-up",
+              "series": 3,
+              "reps": "2 cada lado",
+              "descanso": 60,
+              "obs": "Carga leve; priorize o controle."
+            },
+            {
+              "ex": "prancha-copenhagen",
+              "series": 3,
+              "reps": "20 s cada lado",
+              "descanso": 45
+            }
           ]
         },
         {
-          "id": "C", "nome": "Treino C — Pernas",
+          "id": "C",
+          "nome": "Treino C — Força-resistência e condicionamento",
+          "observacao": "Ritmo mais alto. Os 3 últimos podem ser feitos em circuito (4 voltas).",
           "exercicios": [
-            { "ex": "agachamento-livre", "series": 4, "reps": "8-10", "descanso": 120 },
-            { "ex": "leg-press", "series": 3, "reps": "12", "descanso": 90 },
-            { "ex": "cadeira-extensora", "series": 3, "reps": "12-15", "descanso": 60 },
-            { "ex": "mesa-flexora", "series": 3, "reps": "12", "descanso": 60 },
-            { "ex": "stiff", "series": 3, "reps": "10", "descanso": 75 },
-            { "ex": "panturrilha-em-pe", "series": 4, "reps": "15", "descanso": 45 }
+            {
+              "ex": "elevacao-pelvica",
+              "series": 4,
+              "reps": "8-10",
+              "descanso": 90,
+              "obs": "Lembra a ponte (upa) do jiu-jitsu: quadril explosivo."
+            },
+            {
+              "ex": "landmine-press",
+              "series": 3,
+              "reps": "8 cada lado",
+              "descanso": 60
+            },
+            {
+              "ex": "remada-curvada",
+              "series": 3,
+              "reps": "8-10",
+              "descanso": 90
+            },
+            {
+              "ex": "afundo",
+              "series": 3,
+              "reps": "10 cada perna",
+              "descanso": 60,
+              "obs": "Circuito: afundo → burpee → dead bug."
+            },
+            {
+              "ex": "sprawl-burpee",
+              "series": 4,
+              "reps": "30 s",
+              "descanso": 30
+            },
+            {
+              "ex": "dead-bug",
+              "series": 3,
+              "reps": "10 cada lado",
+              "descanso": 30
+            }
           ]
         }
       ]
@@ -45,34 +149,117 @@
       "nome": "Renata",
       "treinos": [
         {
-          "id": "A", "nome": "Treino A — Glúteos e posterior",
+          "id": "A",
+          "nome": "Treino A — Glúteos e posterior",
           "exercicios": [
-            { "ex": "elevacao-pelvica", "series": 4, "reps": "10-12", "descanso": 90 },
-            { "ex": "stiff", "series": 3, "reps": "10-12", "descanso": 75 },
-            { "ex": "mesa-flexora", "series": 3, "reps": "12", "descanso": 60 },
-            { "ex": "abducao-maquina", "series": 3, "reps": "15", "descanso": 45 },
-            { "ex": "prancha", "series": 3, "reps": "30s", "descanso": 30 }
+            {
+              "ex": "elevacao-pelvica",
+              "series": 4,
+              "reps": "10-12",
+              "descanso": 90
+            },
+            {
+              "ex": "stiff",
+              "series": 3,
+              "reps": "10-12",
+              "descanso": 75
+            },
+            {
+              "ex": "mesa-flexora",
+              "series": 3,
+              "reps": "12",
+              "descanso": 60
+            },
+            {
+              "ex": "abducao-maquina",
+              "series": 3,
+              "reps": "15",
+              "descanso": 45
+            },
+            {
+              "ex": "prancha",
+              "series": 3,
+              "reps": "30s",
+              "descanso": 30
+            }
           ]
         },
         {
-          "id": "B", "nome": "Treino B — Superiores",
+          "id": "B",
+          "nome": "Treino B — Superiores",
           "exercicios": [
-            { "ex": "puxada-frente", "series": 3, "reps": "12", "descanso": 60 },
-            { "ex": "remada-baixa", "series": 3, "reps": "12", "descanso": 60 },
-            { "ex": "supino-inclinado-halteres", "series": 3, "reps": "10-12", "descanso": 60 },
-            { "ex": "elevacao-lateral", "series": 3, "reps": "12-15", "descanso": 45 },
-            { "ex": "triceps-pulley", "series": 3, "reps": "12", "descanso": 45 },
-            { "ex": "rosca-martelo", "series": 3, "reps": "12", "descanso": 45 }
+            {
+              "ex": "puxada-frente",
+              "series": 3,
+              "reps": "12",
+              "descanso": 60
+            },
+            {
+              "ex": "remada-baixa",
+              "series": 3,
+              "reps": "12",
+              "descanso": 60
+            },
+            {
+              "ex": "supino-inclinado-halteres",
+              "series": 3,
+              "reps": "10-12",
+              "descanso": 60
+            },
+            {
+              "ex": "elevacao-lateral",
+              "series": 3,
+              "reps": "12-15",
+              "descanso": 45
+            },
+            {
+              "ex": "triceps-pulley",
+              "series": 3,
+              "reps": "12",
+              "descanso": 45
+            },
+            {
+              "ex": "rosca-martelo",
+              "series": 3,
+              "reps": "12",
+              "descanso": 45
+            }
           ]
         },
         {
-          "id": "C", "nome": "Treino C — Quadríceps e glúteos",
+          "id": "C",
+          "nome": "Treino C — Quadríceps e glúteos",
           "exercicios": [
-            { "ex": "agachamento-livre", "series": 4, "reps": "10", "descanso": 90 },
-            { "ex": "afundo", "series": 3, "reps": "10 cada perna", "descanso": 75 },
-            { "ex": "leg-press", "series": 3, "reps": "12", "descanso": 75 },
-            { "ex": "cadeira-extensora", "series": 3, "reps": "15", "descanso": 45 },
-            { "ex": "panturrilha-em-pe", "series": 3, "reps": "15", "descanso": 45 }
+            {
+              "ex": "agachamento-livre",
+              "series": 4,
+              "reps": "10",
+              "descanso": 90
+            },
+            {
+              "ex": "afundo",
+              "series": 3,
+              "reps": "10 cada perna",
+              "descanso": 75
+            },
+            {
+              "ex": "leg-press",
+              "series": 3,
+              "reps": "12",
+              "descanso": 75
+            },
+            {
+              "ex": "cadeira-extensora",
+              "series": 3,
+              "reps": "15",
+              "descanso": 45
+            },
+            {
+              "ex": "panturrilha-em-pe",
+              "series": 3,
+              "reps": "15",
+              "descanso": 45
+            }
           ]
         }
       ]

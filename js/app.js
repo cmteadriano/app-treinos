@@ -181,9 +181,11 @@ function htmlVideo(ex) {
   const yt = idYouTube(v);
   const vertical = /\/shorts\//.test(v) || ex.vertical;
   if (yt) {
+    const params = `rel=0&playsinline=1&autoplay=1&modestbranding=1${vertical ? '&loop=1&playlist=' + yt : ''}${ex.inicio ? '&start=' + ex.inicio : ''}`;
     return `<div class="video ${vertical ? 'vertical' : ''}">
-      <iframe src="https://www.youtube-nocookie.com/embed/${yt}?rel=0&playsinline=1${ex.inicio ? '&start=' + ex.inicio : ''}"
-        allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
+      <iframe src="https://www.youtube-nocookie.com/embed/${yt}?${params}" title="${esc(ex.nome)}"
+        allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+      <p class="suave link-yt"><a href="https://www.youtube.com/watch?v=${yt}" target="_blank" rel="noopener">Não carregou? Abrir no YouTube ›</a></p>`;
   }
   if (/\.(mp4|webm|mov)$/i.test(v)) {
     return `<div class="video ${vertical ? 'vertical' : ''}"><video src="${esc(v)}" controls playsinline loop preload="metadata"></video></div>`;
