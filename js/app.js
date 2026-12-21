@@ -38,13 +38,215 @@ function rota() {
     const u = usuario(p[1]);
     if (!u) return ir('', true);
     store.set('ultimoUsuario', u.id);
-    if (p[2] === 't' && p[3]) return telaTreino(u, p[3]);
-    return telaUsuario(u);
+    if (p[2] === 't' && p[3]) telaTreino(u, p[3]); else telaUsuario(u);
+    puxarTela();
+    return;
   }
   const ultimo = store.get('ultimoUsuario');
   if (ultimo && usuario(ultimo)) return ir('p/' + ultimo, true);
   telaInicio();
 }
+
+/* ---------- Sincronização (Supabase) ----------
+   O aparelho continua sendo a fonte imediata: tudo é salvo localmente na hora
+   e entra numa fila que é enviada ao banco quando há internet. Ao abrir uma tela,
+   o app busca o que foi registrado em outros aparelhos e mescla. */
+const CFG = window.TREINO_CONFIG || {};
+const NUVEM = !!(CFG.supabaseUrl && CFG.supabaseAnonKey);
+const sync = { estado: NUVEM ? 'ok' : 'local', enviando: false, puxado: {} };
+
+async function api(caminho, { method = 'GET', body, prefer } = {}) {
+  const r = await fetch(`${CFG.supabaseUrl.replace(/\/+$/, '')}/rest/v1/${caminho}`, {
+    method,
+    headers: { apikey: CFG.supabaseAnonKey, 'Content-Type': 'application/json', ...(prefer ? { Prefer: prefer } : {}) },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  if (!r.ok) throw Object.assign(new Error(`${r.status} ${(await r.text()).slice(0, 200)}`), { status: r.status });
+  const tipo = r.headers.get('content-type') || '';
+  return r.status === 204 || !tipo.includes('json') ? null : r.json();
+}
+
+const ids = store.get('nuvem:ids', { alunos: {}, sessoes: {} });
+const salvarIds = () => store.set('nuvem:ids', ids);
+
+async function alunoId(slug) {
+  if (ids.alunos[slug]) return ids.alunos[slug];
+  const r = await api(`alunos?select=id,academias!inner(slug)&slug=eq.${encodeURIComponent(slug)}&academias.slug=eq.${encodeURIComponent(CFG.academia || 'casa')}`);
+  if (!r?.length) throw new Error(`Aluno "${slug}" não cadastrado no banco`);
+  ids.alunos[slug] = r[0].id; salvarIds();
+  return r[0].id;
+}
+
+async function sessaoId(u, t, d) {
+  const k = `${u}:${t}:${d}`;
+  if (ids.sessoes[k]) return ids.sessoes[k];
+  const r = await api('sessoes?on_conflict=aluno_id,treino,data&select=id', {
+    method: 'POST', body: { aluno_id: await alunoId(u), treino: t, data: d },
+    prefer: 'resolution=merge-duplicates,return=representation',
+  });
+  ids.sessoes[k] = r[0].id; salvarIds();
+  return r[0].id;
+}
+
+async function executar(op) {
+  if (op.tipo === 'serie') {
+    await api('series?on_conflict=sessao_id,ordem,serie', {
+      method: 'POST', prefer: 'resolution=merge-duplicates,return=minimal',
+      body: { sessao_id: await sessaoId(op.u, op.t, op.d), ordem: op.ordem, serie: op.serie, exercicio: op.ex,
+              feita: op.feita, carga: op.carga === '' || op.carga == null ? null : +op.carga, registrado_em: new Date(op.em).toISOString() },
+    });
+  } else if (op.tipo === 'carga') {
+    await api('cargas?on_conflict=aluno_id,exercicio', {
+      method: 'POST', prefer: 'resolution=merge-duplicates,return=minimal',
+      body: { aluno_id: await alunoId(op.u), exercicio: op.ex, carga: op.carga === '' ? null : +op.carga, atualizado_em: new Date(op.em).toISOString() },
+    });
+  } else if (op.tipo === 'concluir') {
+    const id = await sessaoId(op.u, op.t, op.d);
+    await api(`sessoes?id=eq.${id}`, { method: 'PATCH', body: { concluida_em: new Date(op.em).toISOString() }, prefer: 'return=minimal' });
+  }
+}
+
+function enfileirar(op) {
+  if (!NUVEM) return;
+  const fila = store.get('nuvem:fila', []);
+  fila.push({ ...op, em: op.em || Date.now() });
+  store.set('nuvem:fila', fila);
+  enviarFila();
+}
+
+async function enviarFila() {
+  if (!NUVEM || sync.enviando) return;
+  sync.enviando = true;
+  try {
+    for (;;) {
+      const fila = store.get('nuvem:fila', []);
+      if (!fila.length) { sync.estado = 'ok'; break; }
+      if (!navigator.onLine) { sync.estado = 'offline'; break; }
+      sync.estado = 'salvando'; mostrarSync();
+      try {
+        await executar(fila[0]);
+        store.set('nuvem:fila', store.get('nuvem:fila', []).slice(1));
+      } catch (e) {
+        console.warn('[sync]', e);
+        // erro de dados (4xx) não se resolve tentando de novo: descarta a operação
+        if (e.status >= 400 && e.status < 500 && e.status !== 401 && e.status !== 408 && e.status !== 429) {
+          store.set('nuvem:fila', store.get('nuvem:fila', []).slice(1));
+          continue;
+        }
+        sync.estado = e.status ? 'erro' : 'offline';
+        setTimeout(enviarFila, 15000);
+        break;
+      }
+    }
+  } finally { sync.enviando = false; mostrarSync(); }
+}
+
+const pendente = filtro => store.get('nuvem:fila', []).some(filtro);
+
+/* Busca histórico e cargas da pessoa; devolve true se algo mudou. */
+async function puxarUsuario(u) {
+  if (!NUVEM || !navigator.onLine) return false;
+  const k = 'u:' + u.id;
+  if (Date.now() - (sync.puxado[k] || 0) < 20000) return false;
+  sync.puxado[k] = Date.now();
+  try {
+    const id = await alunoId(u.id);
+    const [sess, cargas] = await Promise.all([
+      api(`sessoes?aluno_id=eq.${id}&concluida_em=not.is.null&select=data,treino&order=data.asc&limit=1000`),
+      api(`cargas?aluno_id=eq.${id}&select=exercicio,carga`),
+    ]);
+    const antes = JSON.stringify([historico(u), cargas.map(c => store.get(`carga:${u.id}:${c.exercicio}`, ''))]);
+    const h = historico(u);
+    for (const s of sess) {
+      if (!h.some(x => x.d === s.data && x.t === s.treino)) h.push({ d: s.data, t: s.treino });
+      if ((store.get(`ultimo:${u.id}:${s.treino}`) || '') < s.data) store.set(`ultimo:${u.id}:${s.treino}`, s.data);
+    }
+    h.sort((a, b) => a.d.localeCompare(b.d));
+    store.set(`hist:${u.id}`, h.slice(-200));
+    for (const c of cargas) {
+      if (!pendente(o => o.tipo === 'carga' && o.u === u.id && o.ex === c.exercicio))
+        store.set(`carga:${u.id}:${c.exercicio}`, c.carga == null ? '' : String(+c.carga));
+    }
+    if (sync.estado === 'erro') sync.estado = 'ok';
+    mostrarSync();
+    return antes !== JSON.stringify([historico(u), cargas.map(c => store.get(`carga:${u.id}:${c.exercicio}`, ''))]);
+  } catch (e) { console.warn('[sync]', e); sync.estado = e.status ? 'erro' : 'offline'; mostrarSync(); return false; }
+}
+
+/* Busca as séries de hoje deste treino feitas em outro aparelho. */
+async function puxarTreino(u, t) {
+  if (!NUVEM || !navigator.onLine) return false;
+  const k = `t:${u.id}:${t.id}`;
+  if (Date.now() - (sync.puxado[k] || 0) < 10000) return false;
+  sync.puxado[k] = Date.now();
+  try {
+    const mudouU = await puxarUsuario(u);
+    const id = await alunoId(u.id);
+    const r = await api(`sessoes?aluno_id=eq.${id}&treino=eq.${encodeURIComponent(t.id)}&data=eq.${hoje()}&select=id,series(ordem,serie,feita)`);
+    if (!r.length) return mudouU;
+    ids.sessoes[`${u.id}:${t.id}:${hoje()}`] = r[0].id; salvarIds();
+    const chave = `feito:${u.id}:${t.id}:${hoje()}`;
+    const feito = store.get(chave, {});
+    const antes = JSON.stringify(feito);
+    for (const s of r[0].series) {
+      if (pendente(o => o.tipo === 'serie' && o.u === u.id && o.t === t.id && o.d === hoje() && o.ordem === s.ordem && o.serie === s.serie)) continue;
+      feito[s.ordem] = feito[s.ordem] || [];
+      feito[s.ordem][s.serie - 1] = s.feita;
+    }
+    store.set(chave, feito);
+    return mudouU || antes !== JSON.stringify(feito);
+  } catch (e) { console.warn('[sync]', e); sync.estado = e.status ? 'erro' : 'offline'; mostrarSync(); return false; }
+}
+
+/* Primeira conexão: envia o que já estava registrado só neste aparelho. */
+function migrarLocal() {
+  if (!NUVEM || store.get('nuvem:migrado')) return;
+  for (const u of DB.usuarios) {
+    for (const t of u.treinos) {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        const m = k && k.match(new RegExp(`^feito:${u.id}:${t.id}:(\\d{4}-\\d{2}-\\d{2})$`));
+        if (!m) continue;
+        const feito = store.get(k, {});
+        Object.entries(feito).forEach(([ordem, arr]) => (arr || []).forEach((v, s) => {
+          if (v && t.exercicios[+ordem]) enfileirar({ tipo: 'serie', u: u.id, t: t.id, d: m[1], ordem: +ordem, serie: s + 1, ex: t.exercicios[+ordem].ex, feita: true, carga: store.get(`carga:${u.id}:${t.exercicios[+ordem].ex}`, '') });
+        }));
+      }
+    }
+    for (const x of historico(u)) enfileirar({ tipo: 'concluir', u: u.id, t: x.t, d: x.d });
+    for (const ex of Object.keys(DB.exercicios)) {
+      const c = store.get(`carga:${u.id}:${ex}`, '');
+      if (c !== '') enfileirar({ tipo: 'carga', u: u.id, ex, carga: c });
+    }
+  }
+  store.set('nuvem:migrado', true);
+}
+
+function mostrarSync() {
+  const el = $('#sync');
+  if (!el) return;
+  const txt = { local: 'Salvo só neste aparelho', ok: 'Sincronizado', salvando: 'Sincronizando…', offline: 'Sem internet · salvo no aparelho', erro: 'Erro ao sincronizar · salvo no aparelho' }[sync.estado];
+  el.className = 'sync ' + sync.estado;
+  el.textContent = txt;
+}
+
+/* Busca dados de outros aparelhos para a tela atual e redesenha só se algo mudou. */
+function puxarTela() {
+  const hash = location.hash;
+  const p = hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
+  const u = p[0] === 'p' && usuario(p[1]);
+  if (!u) return;
+  const t = p[2] === 't' && u.treinos.find(x => x.id === p[3]);
+  (t ? puxarTreino(u, t) : puxarUsuario(u)).then(mudou => {
+    if (!mudou || location.hash !== hash || !$('#modal').classList.contains('oculto') || document.activeElement?.matches?.('input')) return;
+    const y = window.scrollY;
+    t ? telaTreino(u, t.id) : telaUsuario(u);
+    window.scrollTo(0, y);
+  });
+}
+
+window.addEventListener('online', () => { enviarFila(); puxarTela(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { sync.puxado = {}; enviarFila(); puxarTela(); } });
 
 /* ---------- Ícones ---------- */
 const ICO = {
@@ -120,7 +322,7 @@ function telaUsuario(u) {
   const nomeUlt = ult && u.treinos.find(t => t.id === ult.t)?.nome.split('—')[0].trim();
   app.innerHTML = `
     <header class="topo">
-      <div><p class="sobre">${saudacao()},</p><h1 class="nome">${esc(u.nome)}</h1></div>
+      <div><p class="sobre">${saudacao()},</p><h1 class="nome">${esc(u.nome)}</h1><span id="sync" class="sync"></span></div>
       <button class="avatar pequeno" id="trocar" title="Trocar pessoa">${esc(u.nome.charAt(0))}</button>
     </header>
 
@@ -156,6 +358,7 @@ function telaUsuario(u) {
       }).join('')}
     </div>
     ${nomeUlt ? `<p class="rodape-txt">Último: ${esc(nomeUlt)} · ${dataBR(ult.d)}</p>` : ''}`;
+  mostrarSync();
   $('#trocar').onclick = () => { store.del('ultimoUsuario'); ir(''); };
   $('#iniciar').onclick = () => ir(`p/${u.id}/t/${prox.id}`);
   app.querySelectorAll('[data-t]').forEach(b => b.onclick = () => ir(`p/${u.id}/t/${b.dataset.t}`));
@@ -184,7 +387,7 @@ function telaTreino(u, tid) {
       <div class="titulo-treino">
         <span class="sobre">Treino ${esc(t.id)} · ${esc(u.nome)}</span>
         <h1>${esc(t.nome.replace(/^Treino\s+\w+\s+—\s+/, ''))}</h1>
-        <span class="suave" id="contagem"></span>
+        <span class="suave" id="contagem"></span> <span id="sync" class="sync mini"></span>
       </div>
       <div class="anel" id="anel"><span id="anel-txt">0%</span></div>
     </header>
@@ -225,11 +428,12 @@ function telaTreino(u, tid) {
     <button class="btn-principal fixo" id="concluir">${ICO.check} Concluir treino</button>`;
 
   $('#voltar').onclick = () => ir('p/' + u.id);
+  mostrarSync();
   progresso();
   pedirWakeLock();
 
   app.querySelectorAll('[data-video]').forEach(b => b.onclick = () => abrirVideo(b.dataset.video));
-  app.querySelectorAll('[data-carga]').forEach(inp => inp.onchange = () => store.set(`carga:${u.id}:${inp.dataset.carga}`, inp.value));
+  app.querySelectorAll('[data-carga]').forEach(inp => inp.onchange = () => { store.set(`carga:${u.id}:${inp.dataset.carga}`, inp.value); enfileirar({ tipo: 'carga', u: u.id, ex: inp.dataset.carga, carga: inp.value }); });
 
   app.querySelectorAll('.ex').forEach(card => {
     const i = +card.dataset.i;
@@ -242,6 +446,7 @@ function telaTreino(u, tid) {
       const completo = feito[i].filter(Boolean).length === e.series;
       card.classList.toggle('feito', completo);
       store.set(chave, feito);
+      enfileirar({ tipo: 'serie', u: u.id, t: t.id, d: hoje(), ordem: i, serie: s + 1, ex: e.ex, feita: !!feito[i][s], carga: store.get(`carga:${u.id}:${e.ex}`, '') });
       progresso();
       if (navigator.vibrate) navigator.vibrate(15);
       if (feito[i][s] && e.descanso && !completo) iniciarTimer(e.descanso);
@@ -253,6 +458,7 @@ function telaTreino(u, tid) {
     const h = historico(u);
     if (!h.some(x => x.d === hoje() && x.t === t.id)) { h.push({ d: hoje(), t: t.id }); store.set(`hist:${u.id}`, h.slice(-200)); }
     store.set(`ultimo:${u.id}:${t.id}`, hoje());
+    enfileirar({ tipo: 'concluir', u: u.id, t: t.id, d: hoje() });
     pararTimer();
     toast(`${ICO.fogo} Treino ${esc(t.id)} concluído. Bom trabalho!`);
     ir('p/' + u.id);
@@ -373,6 +579,6 @@ function pararWakeLock() { try { wakeLock?.release(); } catch { } wakeLock = nul
 window.addEventListener('hashchange', rota);
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 
-carregar().then(rota).catch(err => {
+carregar().then(() => { migrarLocal(); enviarFila(); rota(); }).catch(err => {
   app.innerHTML = `<p class="carregando">Não consegui carregar os treinos.<br><span class="suave">${esc(err.message)}</span></p>`;
 });

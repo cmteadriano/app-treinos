@@ -23,7 +23,7 @@ servir.bat              roda o app no PC para testar
 - Ao abrir no celular de novo, já entra direto na última pessoa usada.
 - Durante o treino: marca cada série, cronômetro de descanso automático (vibra e apita), campo de carga que fica salvo para a próxima vez, barra de progresso, tela não apaga.
 - **Concluir treino** registra a data e passa a sugerir o próximo.
-- Registros (séries do dia, cargas, último treino) ficam **no próprio celular**.
+- Registros (séries, cargas, treinos concluídos) ficam no celular **e** são sincronizados com o Supabase quando há internet (veja abaixo). Sem internet, o app salva no aparelho e envia depois.
 
 ## Editar treinos
 
@@ -56,6 +56,19 @@ Publique a pasta em um host HTTPS estático — o mais simples é **GitHub Pages
 Depois, no celular: Android/Chrome → menu ⋮ → *Instalar app*; iPhone/Safari → Compartilhar → *Adicionar à Tela de Início*.
 
 Ao atualizar os treinos, basta republicar: o app busca os dados novos sempre que tiver internet.
+
+## Sincronização entre aparelhos (Supabase) — Fase 1
+
+1. Crie um projeto em supabase.com (região São Paulo).
+2. Abra **SQL Editor → New query**, cole todo o conteúdo de `supabase/schema.sql` e clique em **Run**. Pode rodar de novo sem duplicar.
+3. Em **Project Settings → API**, copie a *Project URL* e a chave pública (*anon* ou *publishable*) para `js/config.js`. Nunca use a chave *service_role/secret*.
+4. Publique (envie ao GitHub). O indicador abaixo do nome mostra: *Sincronizado*, *Sincronizando…*, *Sem internet · salvo no aparelho* ou *Salvo só neste aparelho* (sem configuração).
+
+Na primeira abertura com o banco configurado, o app envia o que já estava salvo só naquele aparelho.
+
+Tabelas: `academias → alunos → sessoes → series`, mais `cargas`. A visão `vw_series_detalhe` junta tudo para análise (SQL Editor ou Power BI via conexão Postgres).
+
+**Segurança da fase 1:** sem login, quem tiver o link pode ler e gravar registros (não pode apagar). A fase de login substitui essas permissões por regras por academia.
 
 ## Próximos passos possíveis
 

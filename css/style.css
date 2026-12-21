@@ -206,3 +206,13 @@ button.cartao:active { transform: scale(.985); }
 .dicas { list-style: none; padding: 0; margin: 12px 0 4px; display: flex; flex-direction: column; gap: 8px; }
 .dicas li { position: relative; padding: 10px 12px 10px 34px; background: var(--cartao2); border-radius: 12px; font-size: .92rem; }
 .dicas li::before { content: ""; position: absolute; left: 13px; top: 17px; width: 8px; height: 8px; border-radius: 50%; background: var(--volt); }
+
+/* ---------- Indicador de sincronização ---------- */
+.sync { display: inline-flex; align-items: center; gap: 6px; font-size: .74rem; color: var(--suave); margin-top: 4px; }
+.sync::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--suave); flex: none; }
+.sync.ok::before { background: var(--volt); }
+.sync.salvando::before { background: var(--volt); animation: pisca 1s infinite; }
+.sync.offline::before, .sync.local::before { background: var(--alerta); }
+.sync.erro::before { background: #ff5a5a; }
+.sync.mini { margin-top: 0; font-size: .7rem; }
+@keyframes pisca { 50% { opacity: .25; } }
