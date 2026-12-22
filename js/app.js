@@ -2,6 +2,7 @@
    Dados: data/exercicios.json (biblioteca) e data/treinos.json (treinos por pessoa).
    Registro de séries e cargas fica no próprio aparelho (localStorage). */
 
+const VERSAO = '2026.12.22';
 const $ = (s, el = document) => el.querySelector(s);
 const app = $('#app');
 const DB = { exercicios: {}, usuarios: [] };
@@ -276,6 +277,7 @@ const ICO = {
   voltar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>',
   fogo: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2s5 4.6 5 10a5 5 0 0 1-10 0c0-2.2 1.2-3.9 2-4.8.2 1.6 1 2.8 2 3.3C11 7.6 12 2 12 2z"/></svg>',
   calendario: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
+  atualizar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>',
   check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
 };
 const logo = `<span class="logo">${ICO.haltere}</span>`;
@@ -347,6 +349,23 @@ function diasAtras(iso) {
   return n === 0 ? 'hoje' : n === 1 ? 'ontem' : `há ${n} dias`;
 }
 function foto(id) { return exercicio(id).fotos?.[0] || ''; }
+/* Botão ↻: envia o que estiver pendente, limpa o cache do app e recarrega com a versão mais nova. */
+async function atualizarApp(btn) {
+  btn?.classList.add('girando');
+  try { await enviarFila(); } catch { }
+  try {
+    const reg = await navigator.serviceWorker?.getRegistration();
+    await reg?.update();
+    const ks = await caches.keys();
+    await Promise.all(ks.map(k => caches.delete(k)));
+  } catch { }
+  sessionStorage.setItem('atualizado', '1');
+  location.replace(location.pathname + '?v=' + Date.now() + location.hash);
+}
+const btnAtualizar = () => `<button class="icone atualizar" data-atualizar aria-label="Atualizar app" title="Atualizar">${ICO.atualizar}</button>`;
+function ligarAtualizar() { app.querySelectorAll('[data-atualizar]').forEach(b => b.onclick = () => atualizarApp(b)); }
+const rodapeVersao = () => `<p class="versao">versão ${VERSAO}</p>`;
+
 function toast(msg) {
   const t = document.createElement('div'); t.className = 'toast'; t.innerHTML = msg;
   document.body.appendChild(t); setTimeout(() => t.classList.add('sai'), 2200); setTimeout(() => t.remove(), 2700);
@@ -355,7 +374,7 @@ function toast(msg) {
 /* ---------- Tela: escolher pessoa ---------- */
 function telaInicio() {
   app.innerHTML = `
-    <header class="marca">${logo}<span>TREINO<b>.</b></span></header>
+    <header class="marca">${logo}<span>TREINO<b>.</b></span>${btnAtualizar()}</header>
     <section class="hero">
       <p class="sobre">Academia · ${DB.usuarios.length} atletas</p>
       <h1>Seu treino de hoje,<br><em>na palma da mão.</em></h1>
@@ -370,6 +389,8 @@ function telaInicio() {
           <span class="chev">${ICO.seta}</span>
         </button>`).join('')}
     </div>`;
+  app.insertAdjacentHTML('beforeend', rodapeVersao());
+  ligarAtualizar();
   app.querySelectorAll('[data-u]').forEach(b => b.onclick = () => ir('p/' + b.dataset.u));
 }
 
@@ -395,7 +416,7 @@ function telaUsuario(u) {
   app.innerHTML = `
     <header class="topo">
       <div><p class="sobre">${saudacao()},</p><h1 class="nome">${esc(u.nome)}</h1><span id="sync" class="sync"></span></div>
-      <button class="avatar pequeno" id="trocar" title="Trocar pessoa">${esc(u.nome.charAt(0))}</button>
+      <div class="topo-acoes">${btnAtualizar()}<button class="avatar pequeno" id="trocar" title="Trocar pessoa">${esc(u.nome.charAt(0))}</button></div>
     </header>
 
     <button class="stats" id="ver-historico" aria-label="Ver calendário e histórico">
@@ -430,8 +451,10 @@ function telaUsuario(u) {
           </button>`;
       }).join('')}
     </div>
-    ${nomeUlt ? `<p class="rodape-txt">Último: ${esc(nomeUlt)} · ${dataBR(ult.d)}</p>` : ''}`;
+    ${nomeUlt ? `<p class="rodape-txt">Último: ${esc(nomeUlt)} · ${dataBR(ult.d)}</p>` : ''}
+    ${rodapeVersao()}`;
   mostrarSync();
+  ligarAtualizar();
   $('#trocar').onclick = () => { store.del('ultimoUsuario'); ir(''); };
   $('#iniciar').onclick = () => ir(`p/${u.id}/t/${prox.id}`);
   $('#ver-historico').onclick = () => ir(`p/${u.id}/historico`);
@@ -481,6 +504,7 @@ function telaHistorico(u, mesParam) {
       <button class="icone" id="voltar" aria-label="Voltar">${ICO.voltar}</button>
       <div class="titulo-treino"><span class="sobre">${esc(u.nome)}</span><h1>Calendário</h1>
         <span id="sync" class="sync mini"></span></div>
+      ${btnAtualizar()}
     </header>
 
     <section class="totais">
@@ -515,6 +539,7 @@ function telaHistorico(u, mesParam) {
     <p class="rodape-txt">Calorias estimadas (MET × peso de ${u.peso || PESO_PADRAO} kg × tempo de cada série). Servem para acompanhar a evolução; o gasto real varia com intensidade e condicionamento.</p>`;
 
   mostrarSync();
+  ligarAtualizar();
   $('#voltar').onclick = () => ir('p/' + u.id);
   app.querySelectorAll('[data-mes]').forEach(b => b.onclick = () => ir(`p/${u.id}/historico/${b.dataset.mes}`, true));
   app.querySelectorAll('[data-dia]').forEach(b => b.onclick = () => {
@@ -755,6 +780,9 @@ if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js').then(r => r.update()).catch(() => {});
 }
 
-carregar().then(() => { migrarLocal(); enviarFila(); rota(); }).catch(err => {
+carregar().then(() => {
+  migrarLocal(); enviarFila(); rota();
+  if (sessionStorage.getItem('atualizado')) { sessionStorage.removeItem('atualizado'); toast(`${ICO.check} App atualizado · versão ${VERSAO}`); }
+}).catch(err => {
   app.innerHTML = `<p class="carregando">Não consegui carregar os treinos.<br><span class="suave">${esc(err.message)}</span></p>`;
 });

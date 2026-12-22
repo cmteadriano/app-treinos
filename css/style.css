@@ -262,3 +262,12 @@ button.cartao:active { transform: scale(.985); }
 .sessao-kcal svg { color: #ff8a3d; font-size: .9rem; align-self: center; }
 .sessao-kcal small { font-size: .7rem; color: var(--suave); font-weight: 600; }
 .vazio-txt { text-align: center; padding: 18px 0; }
+
+/* ---------- Botão atualizar / versão ---------- */
+.marca .atualizar { margin-left: auto; }
+.topo-acoes { display: flex; align-items: center; gap: 10px; }
+.icone.atualizar { color: var(--suave); }
+.icone.atualizar:active { color: var(--volt); }
+.icone.atualizar.girando svg { animation: gira .8s linear infinite; color: var(--volt); }
+@keyframes gira { to { transform: rotate(360deg); } }
+.versao { text-align: center; color: #4b515c; font-size: .7rem; margin: 22px 0 0; }
