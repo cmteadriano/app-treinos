@@ -5,7 +5,7 @@
 // NUNCA coloque aqui a chave "service_role" / "secret".
 // Com os dois campos vazios, o app funciona só no aparelho (como antes).
 window.TREINO_CONFIG = {
-  supabaseUrl: '',
-  supabaseAnonKey: '',
+  supabaseUrl: 'https://ppqnbpymuzzeahkqldps.supabase.co',
+  supabaseAnonKey: 'sb_publishable_2eggm1h_WK1BB6RG2rdYhQ_ZRwuip6k',
   academia: 'casa',
 };
