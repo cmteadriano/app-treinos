@@ -38,7 +38,9 @@ function rota() {
     const u = usuario(p[1]);
     if (!u) return ir('', true);
     store.set('ultimoUsuario', u.id);
-    if (p[2] === 't' && p[3]) telaTreino(u, p[3]); else telaUsuario(u);
+    if (p[2] === 't' && p[3]) telaTreino(u, p[3]);
+    else if (p[2] === 'historico') telaHistorico(u, p[3]);
+    else telaUsuario(u);
     puxarTela();
     return;
   }
@@ -100,6 +102,10 @@ async function executar(op) {
       method: 'POST', prefer: 'resolution=merge-duplicates,return=minimal',
       body: { aluno_id: await alunoId(op.u), exercicio: op.ex, carga: op.carga === '' ? null : +op.carga, atualizado_em: new Date(op.em).toISOString() },
     });
+  } else if (op.tipo === 'kcal') {
+    if (sync.semKcal) return;
+    const id = await sessaoId(op.u, op.t, op.d);
+    await api(`sessoes?id=eq.${id}`, { method: 'PATCH', body: { kcal: op.kcal }, prefer: 'return=minimal' });
   } else if (op.tipo === 'concluir') {
     const id = await sessaoId(op.u, op.t, op.d);
     await api(`sessoes?id=eq.${id}`, { method: 'PATCH', body: { concluida_em: new Date(op.em).toISOString() }, prefer: 'return=minimal' });
@@ -108,7 +114,8 @@ async function executar(op) {
 
 function enfileirar(op) {
   if (!NUVEM) return;
-  const fila = store.get('nuvem:fila', []);
+  let fila = store.get('nuvem:fila', []);
+  if (op.tipo === 'kcal') fila = fila.filter(o => !(o.tipo === 'kcal' && o.u === op.u && o.t === op.t && o.d === op.d));
   fila.push({ ...op, em: op.em || Date.now() });
   store.set('nuvem:fila', fila);
   enviarFila();
@@ -151,25 +158,33 @@ async function puxarUsuario(u) {
   sync.puxado[k] = Date.now();
   try {
     const id = await alunoId(u.id);
-    const [sess, cargas] = await Promise.all([
-      api(`sessoes?aluno_id=eq.${id}&concluida_em=not.is.null&select=data,treino&order=data.asc&limit=1000`),
-      api(`cargas?aluno_id=eq.${id}&select=exercicio,carga`),
-    ]);
-    const antes = JSON.stringify([historico(u), cargas.map(c => store.get(`carga:${u.id}:${c.exercicio}`, ''))]);
-    const h = historico(u);
-    for (const s of sess) {
-      if (!h.some(x => x.d === s.data && x.t === s.treino)) h.push({ d: s.data, t: s.treino });
-      if ((store.get(`ultimo:${u.id}:${s.treino}`) || '') < s.data) store.set(`ultimo:${u.id}:${s.treino}`, s.data);
+    let sess;
+    try {
+      sess = await api(`sessoes?aluno_id=eq.${id}&or=(concluida_em.not.is.null,kcal.gt.0)&select=data,treino,kcal,concluida_em&order=data.asc&limit=3000`);
+      sync.semKcal = false;
+    } catch (e) {
+      if (e.status !== 400) throw e;   // banco ainda sem a coluna kcal: segue sem ela
+      sync.semKcal = true;
+      sess = await api(`sessoes?aluno_id=eq.${id}&concluida_em=not.is.null&select=data,treino,concluida_em&order=data.asc&limit=3000`);
     }
-    h.sort((a, b) => a.d.localeCompare(b.d));
-    store.set(`hist:${u.id}`, h.slice(-200));
+    const cargas = await api(`cargas?aluno_id=eq.${id}&select=exercicio,carga`);
+    const antes = JSON.stringify([sessoesLocais(u), cargas.map(c => store.get(`carga:${u.id}:${c.exercicio}`, ''))]);
+    for (const x of sess) {
+      const loc = sessoesLocais(u)[x.data + '|' + x.treino] || {};
+      const pend = pendente(o => (o.tipo === 'kcal' || o.tipo === 'concluir') && o.u === u.id && o.t === x.treino && o.d === x.data);
+      salvarSessao(u, x.data, x.treino, {
+        ok: !!x.concluida_em || !!loc.ok,
+        kcal: pend ? loc.kcal : (x.kcal != null ? +x.kcal : loc.kcal ?? null),
+      });
+      if (x.concluida_em && (store.get(`ultimo:${u.id}:${x.treino}`) || '') < x.data) store.set(`ultimo:${u.id}:${x.treino}`, x.data);
+    }
     for (const c of cargas) {
       if (!pendente(o => o.tipo === 'carga' && o.u === u.id && o.ex === c.exercicio))
         store.set(`carga:${u.id}:${c.exercicio}`, c.carga == null ? '' : String(+c.carga));
     }
     if (sync.estado === 'erro') sync.estado = 'ok';
     mostrarSync();
-    return antes !== JSON.stringify([historico(u), cargas.map(c => store.get(`carga:${u.id}:${c.exercicio}`, ''))]);
+    return antes !== JSON.stringify([sessoesLocais(u), cargas.map(c => store.get(`carga:${u.id}:${c.exercicio}`, ''))]);
   } catch (e) { console.warn('[sync]', e); sync.estado = e.status ? 'erro' : 'offline'; mostrarSync(); return false; }
 }
 
@@ -214,6 +229,7 @@ function migrarLocal() {
       }
     }
     for (const x of historico(u)) enfileirar({ tipo: 'concluir', u: u.id, t: x.t, d: x.d });
+    for (const x of Object.values(sessoesLocais(u))) if (x.kcal > 0) enfileirar({ tipo: 'kcal', u: u.id, t: x.t, d: x.d, kcal: x.kcal });
     for (const ex of Object.keys(DB.exercicios)) {
       const c = store.get(`carga:${u.id}:${ex}`, '');
       if (c !== '') enfileirar({ tipo: 'carga', u: u.id, ex, carga: c });
@@ -240,10 +256,13 @@ function puxarTela() {
   (t ? puxarTreino(u, t) : puxarUsuario(u)).then(mudou => {
     if (!mudou || location.hash !== hash || !$('#modal').classList.contains('oculto') || document.activeElement?.matches?.('input')) return;
     const y = window.scrollY;
-    t ? telaTreino(u, t.id) : telaUsuario(u);
+    if (t) telaTreino(u, t.id); else if (p[2] === 'historico') telaHistorico(u, p[3]); else telaUsuario(u);
     window.scrollTo(0, y);
   });
 }
+
+// enquanto o app está aberto, confere a cada 30 s se houve treino registrado em outro aparelho
+setInterval(() => { if (NUVEM && !document.hidden && navigator.onLine) { sync.puxado = {}; enviarFila(); puxarTela(); } }, 30000);
 
 window.addEventListener('online', () => { enviarFila(); puxarTela(); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { sync.puxado = {}; enviarFila(); puxarTela(); } });
@@ -256,6 +275,7 @@ const ICO = {
   seta: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>',
   voltar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>',
   fogo: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2s5 4.6 5 10a5 5 0 0 1-10 0c0-2.2 1.2-3.9 2-4.8.2 1.6 1 2.8 2 3.3C11 7.6 12 2 12 2z"/></svg>',
+  calendario: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
   check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
 };
 const logo = `<span class="logo">${ICO.haltere}</span>`;
@@ -271,7 +291,56 @@ function duracao(t) {
   return Math.round(s / 300) * 5;
 }
 function inicioSemana() { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d.toLocaleDateString('sv-SE'); }
-function historico(u) { return store.get(`hist:${u.id}`, []); }
+/* Sessões por pessoa: { 'AAAA-MM-DD|A': { d, t, kcal, ok } } — ok = treino concluído */
+function sessoesLocais(u) {
+  let m = store.get(`sess:${u.id}`);
+  if (!m) {
+    m = {};
+    for (const x of store.get(`hist:${u.id}`, [])) m[x.d + '|' + x.t] = { d: x.d, t: x.t, kcal: null, ok: true };
+    store.set(`sess:${u.id}`, m);
+  }
+  return m;
+}
+function salvarSessao(u, d, t, dados) {
+  const m = sessoesLocais(u);
+  m[d + '|' + t] = { ...(m[d + '|' + t] || { d, t, kcal: 0, ok: false }), ...dados };
+  store.set(`sess:${u.id}`, m);
+}
+function historico(u) { return Object.values(sessoesLocais(u)).filter(x => x.ok).sort((a, b) => a.d.localeCompare(b.d)); }
+function diasTreinados(u) { return Object.values(sessoesLocais(u)).filter(x => x.ok || x.kcal > 0).sort((a, b) => a.d.localeCompare(b.d)); }
+
+/* Calorias estimadas: MET × peso (kg) × tempo (h).
+   Tempo de execução vem das repetições (~3 s cada) ou do tempo/distância da série;
+   no descanso entre séries conta-se MET 2,5 (frequência cardíaca ainda elevada). */
+const PESO_PADRAO = 70, MET_PADRAO = 6, MET_DESCANSO = 2.5;
+function segundosExec(e) {
+  const r = String(e.reps).toLowerCase();
+  const n = (r.match(/\d+(?:[.,]\d+)?/g) || ['10']).map(x => +x.replace(',', '.'));
+  const media = n.length > 1 ? (n[0] + n[1]) / 2 : n[0];
+  const lados = /cada/.test(r) ? 2 : 1;
+  if (/min/.test(r)) return media * 60;
+  if (/\d\s*s\b|seg/.test(r)) return media * lados;
+  if (/\d\s*m\b/.test(r)) return media * lados;          // metros: ~1 m/s carregando peso
+  return media * (exercicio(e.ex).segPorRep || 3) * lados;
+}
+function kcalSerie(u, e) {
+  const peso = u.peso || PESO_PADRAO;
+  const met = exercicio(e.ex).met || MET_PADRAO;
+  return peso * (met * segundosExec(e) + MET_DESCANSO * (e.descanso || 0)) / 3600;
+}
+function kcalFeito(u, t, feito) {
+  let k = 0;
+  t.exercicios.forEach((e, i) => (feito[i] || []).forEach(v => { if (v) k += kcalSerie(u, e); }));
+  return Math.round(k);
+}
+function kcalTreino(u, t) { return Math.round(t.exercicios.reduce((s, e) => s + e.series * kcalSerie(u, e), 0)); }
+/* kcal de uma sessão; registros antigos sem kcal contam o treino completo */
+function kcalDe(u, x) {
+  if (x.kcal != null) return Math.round(x.kcal);
+  const t = u.treinos.find(y => y.id === x.t);
+  return t ? kcalTreino(u, t) : 0;
+}
+const fmt = n => Math.round(n).toLocaleString('pt-BR');
 function saudacao() { const h = new Date().getHours(); return h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite'; }
 function diasAtras(iso) {
   const n = Math.round((new Date(hoje()) - new Date(iso)) / 864e5);
@@ -320,17 +389,21 @@ function telaUsuario(u) {
   const meta = u.meta || u.treinos.length;
   const ult = h[h.length - 1];
   const nomeUlt = ult && u.treinos.find(t => t.id === ult.t)?.nome.split('—')[0].trim();
+  const dias = diasTreinados(u);
+  const kcalSemana = dias.filter(x => x.d >= inicioSemana()).reduce((s, x) => s + kcalDe(u, x), 0);
+  const kcalTotal = dias.reduce((s, x) => s + kcalDe(u, x), 0);
   app.innerHTML = `
     <header class="topo">
       <div><p class="sobre">${saudacao()},</p><h1 class="nome">${esc(u.nome)}</h1><span id="sync" class="sync"></span></div>
       <button class="avatar pequeno" id="trocar" title="Trocar pessoa">${esc(u.nome.charAt(0))}</button>
     </header>
 
-    <section class="stats">
+    <button class="stats" id="ver-historico" aria-label="Ver calendário e histórico">
       <div class="stat"><span class="stat-n">${semana}<small>/${meta}</small></span><span class="stat-l">treinos na semana</span>
         <div class="barra"><div style="width:${Math.min(100, 100 * semana / meta)}%"></div></div></div>
-      <div class="stat"><span class="stat-n fogo">${ICO.fogo}${h.length}</span><span class="stat-l">${ult ? 'último ' + diasAtras(ult.d) : 'treinos feitos'}</span></div>
-    </section>
+      <div class="stat"><span class="stat-n fogo">${ICO.fogo}${fmt(kcalSemana)}</span><span class="stat-l">kcal na semana</span></div>
+      <div class="stat largo"><span class="stat-l">${ICO.calendario} <b>${h.length}</b> treinos · <b>${fmt(kcalTotal)}</b> kcal no total${ult ? ' · último ' + diasAtras(ult.d) : ''}</span><span class="stat-link">Calendário ${ICO.seta}</span></div>
+    </button>
 
     <section class="destaque" style="${foto(prox.exercicios[0].ex) ? `--img:url('${esc(foto(prox.exercicios[0].ex))}')` : ''}">
       <div class="destaque-fundo"></div>
@@ -361,7 +434,93 @@ function telaUsuario(u) {
   mostrarSync();
   $('#trocar').onclick = () => { store.del('ultimoUsuario'); ir(''); };
   $('#iniciar').onclick = () => ir(`p/${u.id}/t/${prox.id}`);
+  $('#ver-historico').onclick = () => ir(`p/${u.id}/historico`);
   app.querySelectorAll('[data-t]').forEach(b => b.onclick = () => ir(`p/${u.id}/t/${b.dataset.t}`));
+}
+
+/* ---------- Tela: calendário e histórico ---------- */
+function telaHistorico(u, mesParam) {
+  const hojeS = hoje();
+  const mes = /^\d{4}-\d{2}$/.test(mesParam || '') ? mesParam : hojeS.slice(0, 7);
+  const [Y, M] = mes.split('-').map(Number);
+  const mesesAtras = (y, m) => { const d = new Date(y, m - 1, 1); return d.toLocaleDateString('sv-SE').slice(0, 7); };
+  const anterior = mesesAtras(Y, M - 1), seguinte = mesesAtras(Y, M + 1);
+  const nomeMes = new Date(Y, M - 1, 1).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+
+  const todas = diasTreinados(u);
+  const doMes = todas.filter(x => x.d.startsWith(mes));
+  const soma = l => l.reduce((s, x) => s + kcalDe(u, x), 0);
+  const concl = l => l.filter(x => x.ok).length;
+  const porDia = {};
+  for (const x of doMes) (porDia[x.d] = porDia[x.d] || []).push(x);
+  const porTreino = {};
+  for (const x of doMes.filter(x => x.ok)) porTreino[x.t] = (porTreino[x.t] || 0) + 1;
+
+  // semanas seguidas (até a atual) com pelo menos um treino concluído
+  let seq = 0;
+  { const d = new Date(inicioSemana() + 'T12:00');
+    const semanas = new Set(historico(u).map(x => { const z = new Date(x.d + 'T12:00'); z.setDate(z.getDate() - ((z.getDay() + 6) % 7)); return z.toLocaleDateString('sv-SE'); }));
+    if (!semanas.has(d.toLocaleDateString('sv-SE'))) d.setDate(d.getDate() - 7);   // semana atual ainda pode estar vazia
+    while (semanas.has(d.toLocaleDateString('sv-SE'))) { seq++; d.setDate(d.getDate() - 7); } }
+
+  const inicio = (new Date(Y, M - 1, 1).getDay() + 6) % 7;
+  const nDias = new Date(Y, M, 0).getDate();
+  const celulas = [];
+  for (let i = 0; i < inicio; i++) celulas.push('<span class="dia vazio"></span>');
+  for (let dia = 1; dia <= nDias; dia++) {
+    const iso = `${mes}-${String(dia).padStart(2, '0')}`;
+    const ss = porDia[iso] || [];
+    const cls = ['dia', ss.some(x => x.ok) ? 'treinou' : ss.length ? 'parcial' : '', iso === hojeS ? 'hoje' : '', iso > hojeS ? 'futuro' : ''].join(' ');
+    celulas.push(`<button class="${cls}" ${ss.length ? `data-dia="${iso}"` : 'disabled'}>
+      <span class="dia-n">${dia}</span>${ss.length ? `<span class="dia-t">${ss.map(x => esc(x.t)).join('·')}</span>` : ''}</button>`);
+  }
+  const nomeT = id => (u.treinos.find(t => t.id === id)?.nome || 'Treino ' + id).replace(/^Treino\s+\w+\s+—\s+/, '');
+
+  app.innerHTML = `
+    <header class="topo-treino">
+      <button class="icone" id="voltar" aria-label="Voltar">${ICO.voltar}</button>
+      <div class="titulo-treino"><span class="sobre">${esc(u.nome)}</span><h1>Calendário</h1>
+        <span id="sync" class="sync mini"></span></div>
+    </header>
+
+    <section class="totais">
+      <div class="total"><span class="total-n">${concl(todas)}</span><span class="stat-l">treinos no total</span></div>
+      <div class="total"><span class="total-n fogo">${ICO.fogo}${fmt(soma(todas))}</span><span class="stat-l">kcal no total</span></div>
+      <div class="total"><span class="total-n">${seq}</span><span class="stat-l">${seq === 1 ? 'semana seguida' : 'semanas seguidas'}</span></div>
+    </section>
+
+    <section class="cartao calendario">
+      <div class="cal-topo">
+        <button class="icone" data-mes="${anterior}" aria-label="Mês anterior">${ICO.voltar}</button>
+        <div class="cal-titulo"><strong>${nomeMes}</strong>
+          <span class="suave">${concl(doMes)} treinos · ${fmt(soma(doMes))} kcal</span></div>
+        <button class="icone" data-mes="${seguinte}" aria-label="Próximo mês" ${seguinte > hojeS.slice(0, 7) ? 'disabled' : ''}>${ICO.seta}</button>
+      </div>
+      <div class="cal-semana">${['S', 'T', 'Q', 'Q', 'S', 'S', 'D'].map(d => `<span>${d}</span>`).join('')}</div>
+      <div class="cal-grade">${celulas.join('')}</div>
+      <div class="cal-legenda"><span><i class="lg treinou"></i>concluído</span><span><i class="lg parcial"></i>incompleto</span>
+        ${Object.keys(porTreino).sort().map(t => `<span class="chip">${esc(t)} × ${porTreino[t]}</span>`).join('')}</div>
+    </section>
+
+    <h3 class="secao">Treinos de ${new Date(Y, M - 1, 1).toLocaleDateString('pt-BR', { month: 'long' })}</h3>
+    <div class="lista" id="lista-mes">
+      ${doMes.length ? doMes.slice().reverse().map(x => `
+        <div class="cartao sessao" id="s-${x.d}">
+          <span class="letra grande ${x.ok ? '' : 'contorno'}">${esc(x.t)}</span>
+          <span class="treino-txt"><strong>${esc(nomeT(x.t))}</strong>
+            <span class="suave">${new Date(x.d + 'T12:00').toLocaleDateString('pt-BR', { weekday: 'short', day: '2-digit', month: '2-digit' })} · ${x.ok ? 'concluído' : 'incompleto'}</span></span>
+          <span class="sessao-kcal">${ICO.fogo}${fmt(kcalDe(u, x))}<small>kcal</small></span>
+        </div>`).join('') : '<p class="suave vazio-txt">Nenhum treino registrado neste mês.</p>'}
+    </div>
+    <p class="rodape-txt">Calorias estimadas (MET × peso de ${u.peso || PESO_PADRAO} kg × tempo de cada série). Servem para acompanhar a evolução; o gasto real varia com intensidade e condicionamento.</p>`;
+
+  mostrarSync();
+  $('#voltar').onclick = () => ir('p/' + u.id);
+  app.querySelectorAll('[data-mes]').forEach(b => b.onclick = () => ir(`p/${u.id}/historico/${b.dataset.mes}`, true));
+  app.querySelectorAll('[data-dia]').forEach(b => b.onclick = () => {
+    const el = document.getElementById('s-' + b.dataset.dia);
+    if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.classList.add('pisca'); setTimeout(() => el.classList.remove('pisca'), 1200); }
+  });
 }
 
 /* ---------- Tela: execução do treino ---------- */
@@ -379,6 +538,9 @@ function telaTreino(u, tid) {
     $('#anel-txt').textContent = Math.round(pct * 100) + '%';
     $('#contagem').textContent = `${n} de ${total} séries`;
     $('#concluir').classList.toggle('pronto', n === total);
+    const kc = kcalFeito(u, t, feito);
+    $('#kcal').innerHTML = `${ICO.fogo}<b>${fmt(kc)}</b> de ~${fmt(kcalTreino(u, t))} kcal`;
+    return kc;
   };
 
   app.innerHTML = `
@@ -388,6 +550,7 @@ function telaTreino(u, tid) {
         <span class="sobre">Treino ${esc(t.id)} · ${esc(u.nome)}</span>
         <h1>${esc(t.nome.replace(/^Treino\s+\w+\s+—\s+/, ''))}</h1>
         <span class="suave" id="contagem"></span> <span id="sync" class="sync mini"></span>
+        <span class="kcal" id="kcal"></span>
       </div>
       <div class="anel" id="anel"><span id="anel-txt">0%</span></div>
     </header>
@@ -447,7 +610,9 @@ function telaTreino(u, tid) {
       card.classList.toggle('feito', completo);
       store.set(chave, feito);
       enfileirar({ tipo: 'serie', u: u.id, t: t.id, d: hoje(), ordem: i, serie: s + 1, ex: e.ex, feita: !!feito[i][s], carga: store.get(`carga:${u.id}:${e.ex}`, '') });
-      progresso();
+      const kc = progresso();
+      salvarSessao(u, hoje(), t.id, { kcal: kc });
+      enfileirar({ tipo: 'kcal', u: u.id, t: t.id, d: hoje(), kcal: kc });
       if (navigator.vibrate) navigator.vibrate(15);
       if (feito[i][s] && e.descanso && !completo) iniciarTimer(e.descanso);
       else if (completo) { pararTimer(); const prox = card.nextElementSibling; if (prox) setTimeout(() => prox.scrollIntoView({ behavior: 'smooth', block: 'center' }), 250); }
@@ -455,12 +620,13 @@ function telaTreino(u, tid) {
   });
 
   $('#concluir').onclick = () => {
-    const h = historico(u);
-    if (!h.some(x => x.d === hoje() && x.t === t.id)) { h.push({ d: hoje(), t: t.id }); store.set(`hist:${u.id}`, h.slice(-200)); }
+    const kc = kcalFeito(u, t, feito);
+    salvarSessao(u, hoje(), t.id, { ok: true, kcal: kc });
+    enfileirar({ tipo: 'kcal', u: u.id, t: t.id, d: hoje(), kcal: kc });
     store.set(`ultimo:${u.id}:${t.id}`, hoje());
     enfileirar({ tipo: 'concluir', u: u.id, t: t.id, d: hoje() });
     pararTimer();
-    toast(`${ICO.fogo} Treino ${esc(t.id)} concluído. Bom trabalho!`);
+    toast(`${ICO.fogo} Treino ${esc(t.id)} concluído · ${fmt(kc)} kcal`);
     ir('p/' + u.id);
   };
 }

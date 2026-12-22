@@ -60,7 +60,11 @@ button.cartao:active { transform: scale(.985); }
 /* ---------- Tela da pessoa ---------- */
 .topo { display: flex; justify-content: space-between; align-items: center; margin: 4px 0 18px; }
 .nome { font-size: 2.4rem; font-weight: 800; text-transform: uppercase; }
-.stats { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; margin-bottom: 14px; }
+.stats { display: grid; grid-template-columns: 1.2fr 1fr; gap: 10px; margin-bottom: 14px; width: 100%; padding: 0; border: 0; background: none; text-align: left; }
+.stat.largo { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 14px; }
+.stat.largo .stat-l { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; font-size: .8rem; }
+.stat.largo .stat-l b { color: var(--texto); }
+.stat-link { color: var(--volt); font-weight: 700; font-size: .8rem; display: flex; align-items: center; gap: 2px; white-space: nowrap; }
 .stat { background: var(--cartao); border: 1px solid var(--borda); border-radius: var(--raio); padding: 14px; display: flex; flex-direction: column; gap: 2px; }
 .stat-n { font-family: var(--titulo); font-size: 2rem; font-weight: 800; line-height: 1; display: flex; align-items: center; gap: 6px; }
 .stat-n small { font-size: 1.1rem; color: var(--suave); font-weight: 600; }
@@ -216,3 +220,45 @@ button.cartao:active { transform: scale(.985); }
 .sync.erro::before { background: #ff5a5a; }
 .sync.mini { margin-top: 0; font-size: .7rem; }
 @keyframes pisca { 50% { opacity: .25; } }
+
+/* ---------- Calorias ---------- */
+.kcal { display: flex; align-items: center; gap: 4px; font-size: .78rem; color: var(--suave); margin-top: 2px; }
+.kcal svg { color: #ff8a3d; }
+.kcal b { color: var(--texto); font-family: var(--titulo); font-size: 1rem; }
+
+/* ---------- Calendário / histórico ---------- */
+.totais { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+.total { background: var(--cartao); border: 1px solid var(--borda); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 2px; }
+.total-n { font-family: var(--titulo); font-size: 1.7rem; font-weight: 800; line-height: 1; display: flex; align-items: center; gap: 4px; }
+.total-n.fogo svg { color: #ff8a3d; font-size: 1.1rem; }
+.calendario { padding: 14px 12px; margin-bottom: 16px; }
+.cal-topo { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.cal-topo .icone:disabled { opacity: .3; }
+.cal-titulo { flex: 1; text-align: center; display: flex; flex-direction: column; }
+.cal-titulo strong { font-family: var(--titulo); font-size: 1.35rem; text-transform: uppercase; letter-spacing: .5px; }
+.cal-titulo .suave { font-size: .78rem; }
+.cal-semana, .cal-grade { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+.cal-semana span { text-align: center; font-size: .7rem; font-weight: 700; color: var(--suave); padding-bottom: 4px; }
+.dia { aspect-ratio: 1; border-radius: 11px; border: 1.5px solid transparent; background: var(--cartao2); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0; gap: 1px; }
+.dia:disabled { cursor: default; }
+.dia.vazio { background: none; }
+.dia.futuro { opacity: .35; }
+.dia-n { font-size: .78rem; font-weight: 600; color: var(--suave); line-height: 1; }
+.dia-t { font-family: var(--titulo); font-weight: 800; font-size: .95rem; line-height: 1; }
+.dia.treinou { background: var(--volt); }
+.dia.treinou .dia-n, .dia.treinou .dia-t { color: var(--tinta); }
+.dia.parcial { border-color: var(--volt); background: #d4ff3a14; }
+.dia.parcial .dia-t { color: var(--volt); }
+.dia.hoje { box-shadow: 0 0 0 2px var(--fundo), 0 0 0 4px #ffffff55; }
+.cal-legenda { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; font-size: .75rem; color: var(--suave); }
+.cal-legenda span { display: inline-flex; align-items: center; gap: 5px; }
+.lg { width: 12px; height: 12px; border-radius: 4px; display: inline-block; }
+.lg.treinou { background: var(--volt); }
+.lg.parcial { border: 1.5px solid var(--volt); background: #d4ff3a14; }
+.sessao { display: flex; align-items: center; gap: 12px; padding: 12px 14px; transition: border-color .3s; }
+.sessao.pisca { border-color: var(--volt); }
+.letra.contorno { background: none; border: 1.5px dashed var(--volt); }
+.sessao-kcal { display: flex; align-items: baseline; gap: 3px; font-family: var(--titulo); font-weight: 800; font-size: 1.25rem; white-space: nowrap; }
+.sessao-kcal svg { color: #ff8a3d; font-size: .9rem; align-self: center; }
+.sessao-kcal small { font-size: .7rem; color: var(--suave); font-weight: 600; }
+.vazio-txt { text-align: center; padding: 18px 0; }

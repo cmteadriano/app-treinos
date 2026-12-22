@@ -144,7 +144,8 @@
         }
       ],
       "foco": "Jiu-jitsu · força e potência",
-      "meta": 3
+      "meta": 3,
+      "peso": 87
     },
     {
       "id": "renata",
@@ -382,7 +383,8 @@
         }
       ],
       "foco": "Pernas e glúteos",
-      "meta": 5
+      "meta": 5,
+      "peso": 65
     }
   ]
 }

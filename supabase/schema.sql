@@ -38,6 +38,8 @@ create table if not exists public.sessoes (
   unique (aluno_id, treino, data)
 );
 create index if not exists sessoes_aluno_data on public.sessoes (aluno_id, data desc);
+-- calorias estimadas da sessão (atualizadas a cada série marcada) — adicionada em dez/2026
+alter table public.sessoes add column if not exists kcal numeric(7,1);
 
 create table if not exists public.series (
   sessao_id      uuid not null references public.sessoes(id) on delete cascade,
@@ -106,12 +108,14 @@ on conflict (academia_id, slug) do nothing;
 -- Visão para análise (Power BI / SQL): uma linha por série registrada.
 -- Não é exposta ao app; consulte pelo SQL Editor ou conexão Postgres.
 -- ---------------------------------------------------------------------
-create or replace view public.vw_series_detalhe with (security_invoker = true) as
+drop view if exists public.vw_series_detalhe;
+create view public.vw_series_detalhe with (security_invoker = true) as
 select ac.slug  as academia,
        al.nome  as aluno,
        se.data,
        se.treino,
        se.concluida_em,
+       se.kcal as kcal_sessao,
        sr.ordem,
        sr.exercicio,
        sr.serie,

@@ -1,5 +1,5 @@
 // Service worker: rede primeiro (dados sempre atualizados), cache como reserva offline.
-const CACHE = 'treinos-v7';
+const CACHE = 'treinos-v8';
 const BASE = ['./', 'index.html', 'css/style.css', 'js/app.js', 'js/config.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'data/exercicios.json', 'data/treinos.json'];
 

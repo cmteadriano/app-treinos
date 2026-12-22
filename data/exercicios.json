@@ -38,7 +38,8 @@
     "fotos": [
       "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butterfly/0.jpg",
       "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butterfly/1.jpg"
-    ]
+    ],
+    "met": 5
   },
   "desenvolvimento-halteres": {
     "nome": "Desenvolvimento com halteres",
@@ -65,7 +66,8 @@
     "fotos": [
       "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Side_Lateral_Raise/0.jpg",
       "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Side_Lateral_Raise/1.jpg"
-    ]
+    ],
+    "met": 5
   },
   "triceps-pulley": {
     "nome": "Tríceps no pulley (corda)",
@@ -78,7 +80,8 @@
     "fotos": [
       "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown_-_Rope_Attachment/0.jpg",
       "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown_-_Rope_Attachment/1.jpg"
-    ]
+    ],
+    "met": 5
   },
   "triceps-frances": {
     "nome": "Tríceps francês com halter",
@@ -91,7 +94,8 @@
     "fotos": [
       "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Dumbbell_Triceps_Extension/0.jpg",
       "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Dumbbell_Triceps_Extension/1.jpg"
-    ]
+    ],
+    "met": 5
   },
   "puxada-frente": {
     "nome": "Puxada frontal (pulldown)",
@@ -143,7 +147,8 @@
     "fotos": [
       "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Curl/0.jpg",
       "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Curl/1.jpg"
-    ]
+    ],
+    "met": 5
   },
   "rosca-martelo": {
     "nome": "Rosca martelo",
@@ -156,7 +161,8 @@
     "fotos": [
       "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hammer_Curls/0.jpg",
       "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hammer_Curls/1.jpg"
-    ]
+    ],
+    "met": 5
   },
   "agachamento-livre": {
     "nome": "Agachamento livre",
@@ -196,7 +202,8 @@
     "fotos": [
       "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leg_Extensions/0.jpg",
       "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leg_Extensions/1.jpg"
-    ]
+    ],
+    "met": 5
   },
   "mesa-flexora": {
     "nome": "Mesa flexora",
@@ -209,7 +216,8 @@
     "fotos": [
       "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Lying_Leg_Curls/0.jpg",
       "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Lying_Leg_Curls/1.jpg"
-    ]
+    ],
+    "met": 5
   },
   "stiff": {
     "nome": "Stiff com halteres",
@@ -250,7 +258,8 @@
     "fotos": [
       "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Thigh_Abductor/0.jpg",
       "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Thigh_Abductor/1.jpg"
-    ]
+    ],
+    "met": 5
   },
   "afundo": {
     "nome": "Afundo (passada) com halteres",
@@ -276,7 +285,8 @@
     "fotos": [
       "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Calf_Raises/0.jpg",
       "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Calf_Raises/1.jpg"
-    ]
+    ],
+    "met": 5
   },
   "prancha": {
     "nome": "Prancha abdominal",
@@ -290,7 +300,8 @@
       "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plank/0.jpg",
       "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plank/1.jpg"
     ],
-    "semCarga": true
+    "semCarga": true,
+    "met": 3.8
   },
   "terra-romeno": {
     "nome": "Levantamento terra romeno (RDL)",
@@ -360,7 +371,8 @@
     "fotos": [
       "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pallof_Press/0.jpg",
       "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pallof_Press/1.jpg"
-    ]
+    ],
+    "met": 3.8
   },
   "farmer-walk": {
     "nome": "Caminhada do fazendeiro (farmer walk)",
@@ -374,7 +386,8 @@
     "fotos": [
       "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Farmers_Walk/0.jpg",
       "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Farmers_Walk/1.jpg"
-    ]
+    ],
+    "met": 6.5
   },
   "kettlebell-swing": {
     "nome": "Kettlebell swing",
@@ -388,7 +401,8 @@
     "fotos": [
       "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Kettlebell_Swings/0.jpg",
       "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Kettlebell_Swings/1.jpg"
-    ]
+    ],
+    "met": 9.8
   },
   "agachamento-bulgaro": {
     "nome": "Agachamento búlgaro",
@@ -427,7 +441,8 @@
       "Ombros ativos, sem relaxar totalmente",
       "Segure o máximo com boa forma"
     ],
-    "semCarga": true
+    "semCarga": true,
+    "met": 3.5
   },
   "turkish-get-up": {
     "nome": "Turkish get-up (levantamento turco)",
@@ -441,7 +456,9 @@
     "fotos": [
       "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Kettlebell_Turkish_Get-Up_Squat_style/0.jpg",
       "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Kettlebell_Turkish_Get-Up_Squat_style/1.jpg"
-    ]
+    ],
+    "met": 5,
+    "segPorRep": 30
   },
   "prancha-copenhagen": {
     "nome": "Prancha Copenhagen",
@@ -452,7 +469,8 @@
       "Quadril alto, corpo alinhado",
       "Adutor forte ajuda a fechar a guarda e evita lesões na virilha"
     ],
-    "semCarga": true
+    "semCarga": true,
+    "met": 3.8
   },
   "landmine-press": {
     "nome": "Landmine press unilateral",
@@ -473,7 +491,8 @@
       "Volte explosivo para cima",
       "Ritmo forte, técnica limpa"
     ],
-    "semCarga": true
+    "semCarga": true,
+    "met": 8
   },
   "dead-bug": {
     "nome": "Dead bug",
@@ -488,7 +507,8 @@
       "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dead_Bug/0.jpg",
       "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dead_Bug/1.jpg"
     ],
-    "semCarga": true
+    "semCarga": true,
+    "met": 3.8
   },
   "agachamento-goblet": {
     "nome": "Agachamento goblet",
@@ -531,6 +551,7 @@
       "Não se segure no corrimão",
       "Ritmo em que dá para falar frases curtas"
     ],
-    "semCarga": true
+    "semCarga": true,
+    "met": 6.5
   }
 }
