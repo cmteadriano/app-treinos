@@ -577,7 +577,17 @@ function pararWakeLock() { try { wakeLock?.release(); } catch { } wakeLock = nul
 
 /* ---------- Início ---------- */
 window.addEventListener('hashchange', rota);
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator) {
+  const tinhaControle = !!navigator.serviceWorker.controller;
+  let recarregou = false;
+  // versão nova do app instalada: recarrega uma vez para usá-la (fora do meio de um treino com cronômetro)
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!tinhaControle || recarregou) return;
+    recarregou = true;
+    if ($('#timer').classList.contains('oculto') && $('#modal').classList.contains('oculto')) location.reload();
+  });
+  navigator.serviceWorker.register('sw.js').then(r => r.update()).catch(() => {});
+}
 
 carregar().then(() => { migrarLocal(); enviarFila(); rota(); }).catch(err => {
   app.innerHTML = `<p class="carregando">Não consegui carregar os treinos.<br><span class="suave">${esc(err.message)}</span></p>`;
