@@ -32,8 +32,11 @@ function ir(caminho, substituir = false) {
   if (substituir) { history.replaceState(null, '', url); rota(); } else { location.hash = url; }
 }
 
+let audioBriefing = null;
 function rota() {
   pararWakeLock();
+  if (audioBriefing) { audioBriefing.pause(); audioBriefing = null; }
+  if (!$('#modal').classList.contains('oculto')) fecharModal();
   const p = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
   if (p[0] === 'p' && p[1]) {
     const u = usuario(p[1]);
@@ -278,6 +281,8 @@ const ICO = {
   fogo: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2s5 4.6 5 10a5 5 0 0 1-10 0c0-2.2 1.2-3.9 2-4.8.2 1.6 1 2.8 2 3.3C11 7.6 12 2 12 2z"/></svg>',
   calendario: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
   atualizar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>',
+  pause: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg>',
+  fone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/></svg>',
   check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
 };
 const logo = `<span class="logo">${ICO.haltere}</span>`;
@@ -580,6 +585,18 @@ function telaTreino(u, tid) {
       <div class="anel" id="anel"><span id="anel-txt">0%</span></div>
     </header>
     ${t.observacao ? `<p class="nota-curta">${esc(t.observacao)}</p>` : ''}
+    ${t.briefing ? `
+    <section class="cartao briefing" id="briefing">
+      <div class="briefing-linha">
+        <button class="play-briefing" id="play-briefing" aria-label="Ouvir briefing" disabled>${ICO.play}</button>
+        <div class="briefing-info">
+          <strong>${ICO.fone} Briefing do treinador</strong>
+          <span class="suave" id="briefing-tempo">carregando…</span>
+          <div class="barra"><div id="briefing-prog" style="width:0"></div></div>
+        </div>
+      </div>
+      <details class="briefing-texto"><summary>Ler o briefing</summary><p>${esc(t.briefing.texto)}</p></details>
+    </section>` : ''}
     <div class="lista">
       ${t.exercicios.map((e, i) => {
         const ex = exercicio(e.ex);
@@ -618,6 +635,7 @@ function telaTreino(u, tid) {
   $('#voltar').onclick = () => ir('p/' + u.id);
   mostrarSync();
   progresso();
+  if (t.briefing) ligarBriefing(t.briefing);
   pedirWakeLock();
 
   app.querySelectorAll('[data-video]').forEach(b => b.onclick = () => abrirVideo(b.dataset.video));
@@ -656,6 +674,23 @@ function telaTreino(u, tid) {
   };
 }
 
+/* ---------- Briefing em áudio ---------- */
+const mmss = s => isFinite(s) ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}` : '–:––';
+function ligarBriefing(b) {
+  const btn = $('#play-briefing'), tempo = $('#briefing-tempo'), prog = $('#briefing-prog');
+  const audio = new Audio();
+  audio.preload = 'metadata';
+  audioBriefing = audio;
+  audio.onloadedmetadata = () => { btn.disabled = false; tempo.textContent = `${mmss(audio.duration)} · ouça antes de começar`; };
+  audio.onerror = () => { btn.disabled = true; $('#briefing').classList.add('sem-audio'); tempo.textContent = 'Áudio em breve · leia abaixo'; };
+  audio.ontimeupdate = () => { prog.style.width = (100 * audio.currentTime / (audio.duration || 1)) + '%'; tempo.textContent = `${mmss(audio.currentTime)} / ${mmss(audio.duration)}`; };
+  audio.onplay = () => { btn.innerHTML = ICO.pause; $('#briefing').classList.add('tocando'); };
+  audio.onpause = () => { btn.innerHTML = ICO.play; $('#briefing').classList.remove('tocando'); };
+  audio.onended = () => { prog.style.width = '100%'; tempo.textContent = 'Bom treino! 💪'; };
+  btn.onclick = () => audio.paused ? audio.play().catch(() => {}) : audio.pause();
+  audio.src = b.audio;
+}
+
 /* ---------- Vídeos ---------- */
 function idYouTube(url) {
   if (!url) return null;
@@ -692,6 +727,7 @@ function pausarVideo() {
 }
 
 function abrirVideo(id) {
+  audioBriefing?.pause();
   const ex = exercicio(id);
   const vid = slideVideo(ex);
   const fotos = ex.fotos || [];

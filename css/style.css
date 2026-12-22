@@ -271,3 +271,21 @@ button.cartao:active { transform: scale(.985); }
 .icone.atualizar.girando svg { animation: gira .8s linear infinite; color: var(--volt); }
 @keyframes gira { to { transform: rotate(360deg); } }
 .versao { text-align: center; color: #4b515c; font-size: .7rem; margin: 22px 0 0; }
+
+/* ---------- Briefing ---------- */
+.briefing { margin-bottom: 14px; padding: 14px; background: linear-gradient(135deg, #1d2410, var(--cartao) 60%); border-color: #d4ff3a44; }
+.briefing-linha { display: flex; align-items: center; gap: 14px; }
+.play-briefing { width: 52px; height: 52px; border-radius: 50%; border: 0; flex: none; background: var(--volt); color: var(--tinta); display: grid; place-items: center; font-size: 1.2rem; box-shadow: 0 6px 18px #d4ff3a33; }
+.play-briefing svg { margin-left: 2px; }
+.briefing.tocando .play-briefing svg { margin-left: 0; }
+.play-briefing:disabled { background: var(--cartao2); color: var(--suave); box-shadow: none; }
+.briefing-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.briefing-info strong { display: flex; align-items: center; gap: 6px; font-size: .95rem; }
+.briefing-info strong svg { color: var(--volt); }
+.briefing-info .suave { font-size: .78rem; font-variant-numeric: tabular-nums; }
+.briefing .barra { margin-top: 6px; height: 4px; }
+.briefing-texto { margin-top: 10px; }
+.briefing-texto summary { cursor: pointer; color: var(--volt); font-size: .82rem; font-weight: 600; list-style: none; }
+.briefing-texto summary::-webkit-details-marker { display: none; }
+.briefing-texto p { color: #cfd3da; font-size: .9rem; margin-top: 8px; line-height: 1.55; }
+.briefing.sem-audio .briefing-texto summary { color: var(--suave); }

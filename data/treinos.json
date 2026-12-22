@@ -50,7 +50,11 @@
               "descanso": 75,
               "obs": "Carga pesada: é treino de pegada."
             }
-          ]
+          ],
+          "briefing": {
+            "texto": "Fala, Adriano! Bora pro Treino A, dia de força! Hoje o foco é quadril e puxada, a base que te deixa mais pesado e mais firme lá no tatame. A gente começa no terra romeno: quadril vai pra trás, coluna neutra, barra colada na coxa. Depois, agachamento frontal, cotovelos altos e tronco firme. Em seguida, barra fixa: se não fechar cinco repetições, usa o elástico, sem vergonha nenhuma. Remada serrote, Pallof press pra blindar o core contra rotação, e fechamos com a caminhada do fazendeiro, carga pesada, porque pegada forte ganha luta! Regra de ouro de hoje: técnica limpa e parar uma ou duas repetições antes da falha. Descanso completo entre as séries, porque força se constrói descansado. Fez todas as repetições bem feitas? Na próxima, sobe a carga. Aquece quadril e ombro, respira fundo e vamos pra cima!",
+            "audio": "audios/adriano-A.mp3"
+          }
         },
         {
           "id": "B",
@@ -95,7 +99,11 @@
               "reps": "20 s cada lado",
               "descanso": 45
             }
-          ]
+          ],
+          "briefing": {
+            "texto": "E aí, Adriano! Hoje é Treino B: potência e pegada. É o dia de treinar a explosão que você usa numa raspagem ou numa queda. Começamos no kettlebell swing, ainda descansado: a força vem do quadril, não dos braços. Se a velocidade cair, encerra a série. Depois, agachamento búlgaro, supino com halteres pra empurrar e enquadrar, e a suspensão na toalha: segura como se fosse a gola do kimono, até o limite. Aí vem o turkish get-up, com carga leve e muito controle. É quase uma levantada técnica. E fechamos com a prancha Copenhagen, que fortalece o adutor, essencial pra fechar a guarda e proteger a virilha. Hoje a palavra é intenção: cada repetição rápida e bem feita vale mais do que muitas repetições arrastadas. Bebe água, foca no movimento e vamos nessa!",
+            "audio": "audios/adriano-B.mp3"
+          }
         },
         {
           "id": "C",
@@ -140,7 +148,11 @@
               "reps": "10 cada lado",
               "descanso": 30
             }
-          ]
+          ],
+          "briefing": {
+            "texto": "Adriano, chegou o Treino C: força-resistência e condicionamento! Hoje o ritmo é mais alto, pra você ter gás até o último minuto da luta. Abrimos com a elevação pélvica: pensa na ponte, no upa, quadril explosivo lá em cima. Depois, landmine press, um braço de cada vez, sem girar o tronco, e a remada curvada. Aí começa o circuito final: afundo, burpee com sprawl e dead bug, quatro voltas, descanso curto. No sprawl, joga o quadril pra trás e pra baixo, como se estivesse defendendo uma queda. Quando o cansaço bater, a técnica não cai: diminui o ritmo, mas mantém a execução. Hoje não é sobre carga máxima, é sobre manter a qualidade debaixo de cansaço. Coração acelerado é sinal de que está funcionando. Vamos com tudo!",
+            "audio": "audios/adriano-C.mp3"
+          }
         }
       ],
       "foco": "Jiu-jitsu · força e potência",
@@ -202,7 +214,11 @@
               "descanso": 0,
               "obs": "Ao final do treino."
             }
-          ]
+          ],
+          "briefing": {
+            "texto": "Oi, Renata! Hoje é Treino A, dia de glúteos e posterior de coxa! A gente começa pela elevação pélvica: segura um segundinho lá em cima, contraindo bem o glúteo. Depois, terra romeno, levando o quadril pra trás com a coluna retinha, e o agachamento búlgaro, só com o peso do corpo no começo, até pegar o jeito. Na sequência, mesa flexora, cadeira abdutora e o glúteo no cabo, levando a perna pra trás sem arquear a lombar. E pra fechar, quinze a vinte minutos de caminhada na esteira inclinada. Uma dica importante: escolhe uma carga em que as duas últimas repetições fiquem difíceis, mas com a execução perfeita. Ficou fácil? Na próxima, sobe um pouquinho. Concentra no músculo que está trabalhando e capricha! Vamos lá!",
+            "audio": "audios/renata-A.mp3"
+          }
         },
         {
           "id": "B",
@@ -257,7 +273,11 @@
               "descanso": 0,
               "obs": "Ao final do treino."
             }
-          ]
+          ],
+          "briefing": {
+            "texto": "Oi, Renata! Hoje é Treino B: parte de cima e core. Treinar costas, ombros e braços deixa o corpo equilibrado, melhora a postura e ajuda a manter a massa muscular, que é o que acelera o metabolismo. Começamos com a puxada frontal, levando a barra até o peito. Depois, supino com halteres, remada baixa e desenvolvimento. Em seguida, tríceps na corda e elevação lateral, que desenha os ombros: sobe só até a altura deles. Fechamos o core com a prancha, barriga contraída e corpo retinho. E, como sempre, esteira inclinada no final, quinze minutinhos. Hoje o descanso é curto, mais ou menos um minuto, então mantém o ritmo. Postura alta, respira fundo e bora treinar!",
+            "audio": "audios/renata-B.mp3"
+          }
         },
         {
           "id": "C",
@@ -307,7 +327,11 @@
               "descanso": 0,
               "obs": "Ao final do treino."
             }
-          ]
+          ],
+          "briefing": {
+            "texto": "Renata, bora pro Treino C: quadríceps e glúteos! Hoje a perna vai trabalhar bonito. Começamos no agachamento goblet, com o halter junto ao peito, descendo com o tronco ereto e os joelhos acompanhando a ponta dos pés. Depois, leg press. Uma dica: pés mais altos na plataforma puxam mais o glúteo. Aí vem o afundo, a cadeira extensora, a panturrilha e o agachamento sumô, com os pés bem afastados e as pontas viradas pra fora. Fechamos com quinze a vinte minutos de esteira inclinada. Se sentir dor no joelho, não força: diminui a amplitude ou a carga. Músculo cansado tudo bem, articulação doendo não. Foco, força e vamos nessa!",
+            "audio": "audios/renata-C.mp3"
+          }
         },
         {
           "id": "D",
@@ -356,7 +380,11 @@
               "descanso": 0,
               "obs": "Ao final do treino."
             }
-          ]
+          ],
+          "briefing": {
+            "texto": "Oi, Renata! Hoje é o Treino D, um dia mais leve pra parte de cima e o core, enquanto as pernas se recuperam. Começamos com a remada serrote, puxando o halter em direção ao quadril. Depois, elevação lateral, rosca martelo e o crucifixo na máquina, abrindo o peito com os cotovelos levemente dobrados. No core, Pallof press, sem deixar o tronco girar, e dead bug, com a lombar colada no chão o tempo todo. Pra fechar, vinte minutos de esteira inclinada, num ritmo em que dê pra conversar. Dia leve não é dia fraco: é dia de caprichar na técnica e sentir cada músculo. Bora, que constância é o que traz resultado!",
+            "audio": "audios/renata-D.mp3"
+          }
         },
         {
           "id": "E",
@@ -410,7 +438,11 @@
               "descanso": 0,
               "obs": "Ao final do treino."
             }
-          ]
+          ],
+          "briefing": {
+            "texto": "Renata, chegou o Treino E: glúteos e condicionamento, o treino que mais queima calorias na semana! Hoje o ritmo é mais alto e o descanso é curto. Abrimos com o kettlebell swing: o movimento vem do quadril, não dos braços, então começa leve. Depois, elevação pélvica num ritmo contínuo, glúteo no cabo, a passada e a subida no banco, empurrando com o calcanhar da perna de cima, sem impacto. Fechamos com a abdutora e vinte a vinte e cinco minutos de esteira inclinada. Vai cansar, e é pra cansar mesmo! Mas a técnica vem sempre em primeiro lugar. Bebe água, coloca uma música animada e vamos fechar a semana com chave de ouro!",
+            "audio": "audios/renata-E.mp3"
+          }
         }
       ],
       "foco": "Pernas e glúteos",
