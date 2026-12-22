@@ -2,7 +2,7 @@
    Dados: data/exercicios.json (biblioteca) e data/treinos.json (treinos por pessoa).
    Registro de séries e cargas fica no próprio aparelho (localStorage). */
 
-const VERSAO = '2026.12.22';
+const VERSAO = '2026.12.22b';
 const $ = (s, el = document) => el.querySelector(s);
 const app = $('#app');
 const DB = { exercicios: {}, usuarios: [] };

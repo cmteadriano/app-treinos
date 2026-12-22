@@ -581,5 +581,67 @@
       "Suba empurrando com o calcanhar da perna de cima",
       "Tronco levemente inclinado à frente foca mais o glúteo"
     ]
+  },
+  "face-pull": {
+    "nome": "Face pull na polia",
+    "grupo": "Ombros / Postura",
+    "video": "https://youtube.com/shorts/p4U6b1wwhww",
+    "fotos": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Face_Pull/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Face_Pull/1.jpg"
+    ],
+    "met": 5,
+    "dicas": [
+      "Corda na altura do rosto, puxe abrindo as mãos para os lados da cabeça",
+      "Cotovelos altos, escápulas juntas no final",
+      "Protege o ombro de quem puxa muito no jiu-jitsu"
+    ]
+  },
+  "medicine-ball-slam": {
+    "nome": "Arremesso de medicine ball no chão (slam)",
+    "grupo": "Potência / Core",
+    "video": "https://youtube.com/shorts/ayPIb_6xjtE",
+    "fotos": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Overhead_Slam/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Overhead_Slam/1.jpg"
+    ],
+    "met": 8,
+    "dicas": [
+      "Bola acima da cabeça, corpo estendido",
+      "Arremesse com força usando o abdômen e o quadril, não só os braços",
+      "Agache para pegar a bola de volta, coluna neutra"
+    ]
+  },
+  "flexao": {
+    "nome": "Flexão de braço",
+    "grupo": "Peito / Tríceps / Core",
+    "video": "https://youtube.com/shorts/w1O51Nq1JaI",
+    "fotos": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pushups/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pushups/1.jpg"
+    ],
+    "semCarga": true,
+    "met": 6,
+    "dicas": [
+      "Corpo alinhado como uma prancha",
+      "Cotovelos a ~45° do tronco",
+      "Desça até o peito quase tocar o chão; suba explosivo"
+    ]
+  },
+  "elevacao-pernas-barra": {
+    "nome": "Elevação de pernas na barra",
+    "grupo": "Core / Pegada",
+    "video": "https://youtube.com/shorts/AkcAg5suq6Y",
+    "fotos": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hanging_Leg_Raise/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hanging_Leg_Raise/1.jpg"
+    ],
+    "semCarga": true,
+    "met": 4,
+    "dicas": [
+      "Pendurado com ombros ativos, sem balançar",
+      "Suba as pernas enrolando o quadril para cima",
+      "Desça devagar; dobre os joelhos se ficar difícil"
+    ]
   }
 }

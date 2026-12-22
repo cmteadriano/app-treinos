@@ -4,7 +4,7 @@
     {
       "id": "adriano",
       "nome": "Adriano",
-      "observacao": "Foco: força, potência, pegada e core para o jiu-jitsu. Aqueça 5–8 min (mobilidade de quadril e ombros + 1–2 séries leves do 1º exercício). Nos exercícios pesados, pare 1–2 reps antes da falha. Completou todas as reps com boa técnica? Aumente a carga na próxima. Não faça treino pesado de pernas no dia anterior ao jiu-jitsu.",
+      "observacao": "Foco: força, potência, pegada e core para o jiu-jitsu. Aqueça 5–8 min (mobilidade de quadril e ombros + 1–2 séries leves do 1º exercício). Nos exercícios pesados, pare 1–2 reps antes da falha. Completou todas as reps com boa técnica? Aumente a carga na próxima. Não faça treino pesado de pernas no dia anterior ao jiu-jitsu. Cada treino tem 8 exercícios: se faltar tempo, escolha na hora — priorize os primeiros, que são os principais.",
       "treinos": [
         {
           "id": "A",
@@ -49,10 +49,23 @@
               "reps": "30-40 m",
               "descanso": 75,
               "obs": "Carga pesada: é treino de pegada."
+            },
+            {
+              "ex": "face-pull",
+              "series": 3,
+              "reps": "15",
+              "descanso": 45
+            },
+            {
+              "ex": "rosca-martelo",
+              "series": 3,
+              "reps": "10-12",
+              "descanso": 45,
+              "obs": "Pegada neutra fortalece antebraço para a pegada na gola."
             }
           ],
           "briefing": {
-            "texto": "Fala, Adriano! Bora pro Treino A, dia de força! Hoje o foco é quadril e puxada, a base que te deixa mais pesado e mais firme lá no tatame. A gente começa no terra romeno: quadril vai pra trás, coluna neutra, barra colada na coxa. Depois, agachamento frontal, cotovelos altos e tronco firme. Em seguida, barra fixa: se não fechar cinco repetições, usa o elástico, sem vergonha nenhuma. Remada serrote, Pallof press pra blindar o core contra rotação, e fechamos com a caminhada do fazendeiro, carga pesada, porque pegada forte ganha luta! Regra de ouro de hoje: técnica limpa e parar uma ou duas repetições antes da falha. Descanso completo entre as séries, porque força se constrói descansado. Fez todas as repetições bem feitas? Na próxima, sobe a carga. Aquece quadril e ombro, respira fundo e vamos pra cima!",
+            "texto": "Fala, Adriano! Bora pro Treino A, dia de força! Hoje o foco é quadril e puxada, a base que te deixa mais pesado e mais firme lá no tatame. A gente começa no terra romeno: quadril vai pra trás, coluna neutra, barra colada na coxa. Depois, agachamento frontal, cotovelos altos e tronco firme. Em seguida, barra fixa: se não fechar cinco repetições, usa o elástico, sem vergonha nenhuma. Remada serrote, Pallof press pra blindar o core contra rotação, e fechamos com a caminhada do fazendeiro, carga pesada, porque pegada forte ganha luta! Regra de ouro de hoje: técnica limpa e parar uma ou duas repetições antes da falha. Descanso completo entre as séries, porque força se constrói descansado. Fez todas as repetições bem feitas? Na próxima, sobe a carga. Se sobrar tempo, tem ainda o face pull, que protege o ombro, e a rosca martelo pra reforçar a pegada. Aquece quadril e ombro, respira fundo e vamos pra cima!",
             "audio": "audios/adriano-A.mp3"
           }
         },
@@ -98,10 +111,24 @@
               "series": 3,
               "reps": "20 s cada lado",
               "descanso": 45
+            },
+            {
+              "ex": "medicine-ball-slam",
+              "series": 4,
+              "reps": "8",
+              "descanso": 45,
+              "obs": "Máxima força em cada arremesso."
+            },
+            {
+              "ex": "flexao",
+              "series": 3,
+              "reps": "10-15",
+              "descanso": 60,
+              "obs": "Explosiva na subida."
             }
           ],
           "briefing": {
-            "texto": "E aí, Adriano! Hoje é Treino B: potência e pegada. É o dia de treinar a explosão que você usa numa raspagem ou numa queda. Começamos no kettlebell swing, ainda descansado: a força vem do quadril, não dos braços. Se a velocidade cair, encerra a série. Depois, agachamento búlgaro, supino com halteres pra empurrar e enquadrar, e a suspensão na toalha: segura como se fosse a gola do kimono, até o limite. Aí vem o turkish get-up, com carga leve e muito controle. É quase uma levantada técnica. E fechamos com a prancha Copenhagen, que fortalece o adutor, essencial pra fechar a guarda e proteger a virilha. Hoje a palavra é intenção: cada repetição rápida e bem feita vale mais do que muitas repetições arrastadas. Bebe água, foca no movimento e vamos nessa!",
+            "texto": "E aí, Adriano! Hoje é Treino B: potência e pegada. É o dia de treinar a explosão que você usa numa raspagem ou numa queda. Começamos no kettlebell swing, ainda descansado: a força vem do quadril, não dos braços. Se a velocidade cair, encerra a série. Depois, agachamento búlgaro, supino com halteres pra empurrar e enquadrar, e a suspensão na toalha: segura como se fosse a gola do kimono, até o limite. Aí vem o turkish get-up, com carga leve e muito controle. É quase uma levantada técnica. E fechamos com a prancha Copenhagen, que fortalece o adutor, essencial pra fechar a guarda e proteger a virilha. Hoje a palavra é intenção: cada repetição rápida e bem feita vale mais do que muitas repetições arrastadas. Se ainda tiver gás, fecha com o slam de medicine ball e a flexão de braço explosiva. Bebe água, foca no movimento e vamos nessa!",
             "audio": "audios/adriano-B.mp3"
           }
         },
@@ -147,10 +174,23 @@
               "series": 3,
               "reps": "10 cada lado",
               "descanso": 30
+            },
+            {
+              "ex": "agachamento-goblet",
+              "series": 3,
+              "reps": "12",
+              "descanso": 60
+            },
+            {
+              "ex": "elevacao-pernas-barra",
+              "series": 3,
+              "reps": "8-12",
+              "descanso": 45,
+              "obs": "Core e pegada ao mesmo tempo."
             }
           ],
           "briefing": {
-            "texto": "Adriano, chegou o Treino C: força-resistência e condicionamento! Hoje o ritmo é mais alto, pra você ter gás até o último minuto da luta. Abrimos com a elevação pélvica: pensa na ponte, no upa, quadril explosivo lá em cima. Depois, landmine press, um braço de cada vez, sem girar o tronco, e a remada curvada. Aí começa o circuito final: afundo, burpee com sprawl e dead bug, quatro voltas, descanso curto. No sprawl, joga o quadril pra trás e pra baixo, como se estivesse defendendo uma queda. Quando o cansaço bater, a técnica não cai: diminui o ritmo, mas mantém a execução. Hoje não é sobre carga máxima, é sobre manter a qualidade debaixo de cansaço. Coração acelerado é sinal de que está funcionando. Vamos com tudo!",
+            "texto": "Adriano, chegou o Treino C: força-resistência e condicionamento! Hoje o ritmo é mais alto, pra você ter gás até o último minuto da luta. Abrimos com a elevação pélvica: pensa na ponte, no upa, quadril explosivo lá em cima. Depois, landmine press, um braço de cada vez, sem girar o tronco, e a remada curvada. Aí começa o circuito final: afundo, burpee com sprawl e dead bug, quatro voltas, descanso curto. No sprawl, joga o quadril pra trás e pra baixo, como se estivesse defendendo uma queda. Quando o cansaço bater, a técnica não cai: diminui o ritmo, mas mantém a execução. Hoje não é sobre carga máxima, é sobre manter a qualidade debaixo de cansaço. E, se der tempo, tem o agachamento goblet e a elevação de pernas na barra, que trabalha core e pegada juntos. Coração acelerado é sinal de que está funcionando. Vamos com tudo!",
             "audio": "audios/adriano-C.mp3"
           }
         }
