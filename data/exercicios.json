@@ -30,7 +30,7 @@
   "crucifixo-maquina": {
     "nome": "Crucifixo na máquina (peck deck)",
     "grupo": "Peito",
-    "video": "",
+    "video": "https://youtube.com/shorts/d4K8XYK3rVE",
     "dicas": [
       "Cotovelos levemente flexionados",
       "Contraia no centro por 1 segundo"
@@ -553,5 +553,33 @@
     ],
     "semCarga": true,
     "met": 6.5
+  },
+  "agachamento-sumo": {
+    "nome": "Agachamento sumô com halter",
+    "grupo": "Glúteos / Adutores",
+    "video": "https://youtube.com/shorts/qRUa_H3um5I",
+    "fotos": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plie_Dumbbell_Squat/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plie_Dumbbell_Squat/1.jpg"
+    ],
+    "dicas": [
+      "Pés bem afastados, pontas viradas para fora",
+      "Halter pendurado entre as pernas, tronco ereto",
+      "Joelhos acompanham a direção dos pés"
+    ]
+  },
+  "step-up": {
+    "nome": "Subida no banco (step-up)",
+    "grupo": "Glúteos / Pernas",
+    "video": "https://youtube.com/shorts/87R7-PfGc0E",
+    "fotos": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Step_Ups/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Step_Ups/1.jpg"
+    ],
+    "dicas": [
+      "Banco na altura do joelho ou um pouco abaixo",
+      "Suba empurrando com o calcanhar da perna de cima",
+      "Tronco levemente inclinado à frente foca mais o glúteo"
+    ]
   }
 }

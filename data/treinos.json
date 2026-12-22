@@ -190,6 +190,12 @@
               "descanso": 45
             },
             {
+              "ex": "gluteo-cabo",
+              "series": 3,
+              "reps": "12 cada perna",
+              "descanso": 45
+            },
+            {
               "ex": "esteira-inclinada",
               "series": 1,
               "reps": "15-20 min",
@@ -229,6 +235,12 @@
             {
               "ex": "triceps-pulley",
               "series": 2,
+              "reps": "12-15",
+              "descanso": 45
+            },
+            {
+              "ex": "elevacao-lateral",
+              "series": 3,
               "reps": "12-15",
               "descanso": 45
             },
@@ -283,6 +295,12 @@
               "descanso": 45
             },
             {
+              "ex": "agachamento-sumo",
+              "series": 3,
+              "reps": "12",
+              "descanso": 60
+            },
+            {
               "ex": "esteira-inclinada",
               "series": 1,
               "reps": "15-20 min",
@@ -324,6 +342,12 @@
               "series": 3,
               "reps": "10 cada lado",
               "descanso": 30
+            },
+            {
+              "ex": "crucifixo-maquina",
+              "series": 3,
+              "reps": "12-15",
+              "descanso": 45
             },
             {
               "ex": "esteira-inclinada",
@@ -371,6 +395,13 @@
               "series": 2,
               "reps": "20",
               "descanso": 30
+            },
+            {
+              "ex": "step-up",
+              "series": 3,
+              "reps": "10 cada perna",
+              "descanso": 45,
+              "obs": "Sem impacto: suba e desça controlando."
             },
             {
               "ex": "esteira-inclinada",
