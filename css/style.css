@@ -289,3 +289,11 @@ button.cartao:active { transform: scale(.985); }
 .briefing-texto summary::-webkit-details-marker { display: none; }
 .briefing-texto p { color: #cfd3da; font-size: .9rem; margin-top: 8px; line-height: 1.55; }
 .briefing.sem-audio .briefing-texto summary { color: var(--suave); }
+
+/* ---------- Som do descanso ---------- */
+.btn-pequeno.som { padding: 8px 10px; font-size: 1rem; line-height: 1; }
+.som span { display: none; }
+.som[data-modo="voz"] .som-voz, .som[data-modo="bip"] .som-bip, .som[data-modo="mudo"] .som-mudo { display: inline; }
+.timer.final { border-color: var(--alerta); }
+.timer.final strong { color: var(--alerta); animation: pulsa .5s ease-in-out infinite alternate; }
+@keyframes pulsa { to { transform: scale(1.08); } }

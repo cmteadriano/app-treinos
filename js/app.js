@@ -2,7 +2,7 @@
    Dados: data/exercicios.json (biblioteca) e data/treinos.json (treinos por pessoa).
    Registro de séries e cargas fica no próprio aparelho (localStorage). */
 
-const VERSAO = '2026.12.26';
+const VERSAO = '2026.12.29';
 const $ = (s, el = document) => el.querySelector(s);
 const app = $('#app');
 const DB = { exercicios: {}, usuarios: [] };
@@ -761,41 +761,108 @@ function fecharModal() { $('#modal').classList.add('oculto'); $('#modal-conteudo
 $('#modal-fechar').onclick = fecharModal;
 $('#modal').onclick = e => { if (e.target.id === 'modal') fecharModal(); };
 
-/* ---------- Cronômetro de descanso ---------- */
-let fimTimer = 0, intervalo = null, durTimer = 1;
+/* ---------- Cronômetro de descanso ----------
+   Fim do descanso: bipes curtos em 3-2-1, bipe longo no zero e, no modo "voz",
+   o celular fala "O intervalo acabou!". Os bipes são agendados no relógio de áudio
+   assim que o descanso começa, então tocam no tempo certo mesmo se a tela estiver ocupada. */
+let fimTimer = 0, intervalo = null, durTimer = 1, falou = false;
+let actx = null, agendados = [];
+const MODOS_SOM = { voz: 'Bipe + voz', bip: 'Só bipe', mudo: 'Sem som' };
+const somModo = () => store.get('somTimer', 'voz');
+
+function audioCtx() {
+  try {
+    if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === 'suspended') actx.resume();
+  } catch { actx = null; }
+  return actx;
+}
+// o celular só libera áudio depois de um toque: aproveita o primeiro toque para destravar
+document.addEventListener('pointerdown', () => {
+  audioCtx();
+  if ('speechSynthesis' in window && !window.vozPronta) {
+    try { speechSynthesis.speak(Object.assign(new SpeechSynthesisUtterance(' '), { volume: 0 })); } catch { }
+    window.vozPronta = true;
+  }
+}, { capture: true });
+
+function tom(ctx, quando, freq, dur, vol = 0.3) {
+  const o = ctx.createOscillator(), g = ctx.createGain();
+  o.type = 'sine'; o.frequency.value = freq;
+  g.gain.setValueAtTime(0, quando);
+  g.gain.linearRampToValueAtTime(vol, quando + 0.01);
+  g.gain.setValueAtTime(vol, quando + dur - 0.03);
+  g.gain.linearRampToValueAtTime(0, quando + dur);
+  o.connect(g); g.connect(ctx.destination);
+  o.start(quando); o.stop(quando + dur + 0.02);
+  agendados.push(o);
+}
+function cancelarBipes() { agendados.forEach(o => { try { o.stop(); } catch { } }); agendados = []; }
+function agendarBipes(segRestantes) {
+  cancelarBipes();
+  if (somModo() === 'mudo') return;
+  const ctx = audioCtx();
+  if (!ctx) return;
+  const t0 = ctx.currentTime;
+  for (const k of [3, 2, 1]) if (segRestantes > k + 0.2) tom(ctx, t0 + segRestantes - k, 880, 0.12);
+  tom(ctx, t0 + segRestantes, 1320, 0.5);
+}
+function falarFim() {
+  if (somModo() !== 'voz' || !('speechSynthesis' in window)) return;
+  const frases = ['O intervalo acabou! Bora pra próxima série!', 'Acabou o descanso! Vamos!', 'Hora de voltar! Próxima série!'];
+  const u = new SpeechSynthesisUtterance(frases[Math.floor(Math.random() * frases.length)]);
+  u.lang = 'pt-BR'; u.rate = 1.05;
+  const v = speechSynthesis.getVoices().find(x => /pt[-_]BR/i.test(x.lang)) || speechSynthesis.getVoices().find(x => /^pt/i.test(x.lang));
+  if (v) u.voice = v;
+  speechSynthesis.cancel();
+  setTimeout(() => speechSynthesis.speak(u), 550);   // depois do bipe longo
+}
+function mostrarModoSom() {
+  const b = $('#timer-som');
+  if (b) { b.dataset.modo = somModo(); b.title = MODOS_SOM[somModo()]; b.setAttribute('aria-label', 'Som do descanso: ' + MODOS_SOM[somModo()]); }
+}
+
 function iniciarTimer(seg) {
-  fimTimer = Date.now() + seg * 1000; durTimer = seg;
+  fimTimer = Date.now() + seg * 1000; durTimer = seg; falou = false;
   $('#timer').classList.remove('oculto', 'fim');
   clearInterval(intervalo);
   intervalo = setInterval(tick, 250);
+  agendarBipes(seg);
+  mostrarModoSom();
   tick();
 }
 function tick() {
   const resta = Math.max(0, Math.round((fimTimer - Date.now()) / 1000));
   $('#timer-valor').textContent = `${Math.floor(resta / 60)}:${String(resta % 60).padStart(2, '0')}`;
   $('#timer').style.setProperty('--p', Math.max(0, (fimTimer - Date.now()) / 1000 / durTimer));
-  if (resta === 0) {
+  $('#timer').classList.toggle('final', resta > 0 && resta <= 3);
+  if (resta === 0 && !falou) {
+    falou = true;
     clearInterval(intervalo);
     $('#timer').classList.add('fim');
     $('#timer-valor').textContent = 'Bora!';
     if (navigator.vibrate) navigator.vibrate([300, 120, 300]);
-    bip();
+    if (!agendados.length && somModo() !== 'mudo') { const ctx = audioCtx(); if (ctx) tom(ctx, ctx.currentTime, 1320, 0.5); }
+    agendados = [];
+    falarFim();
     setTimeout(pararTimer, 4000);
   }
 }
-function pararTimer() { clearInterval(intervalo); $('#timer').classList.add('oculto'); }
-$('#timer-mais').onclick = () => { fimTimer = Math.max(fimTimer, Date.now()) + 15000; durTimer = Math.max(durTimer, (fimTimer - Date.now()) / 1000); $('#timer').classList.remove('fim'); clearInterval(intervalo); intervalo = setInterval(tick, 250); tick(); };
+function pararTimer() { clearInterval(intervalo); cancelarBipes(); $('#timer').classList.add('oculto'); }
+$('#timer-mais').onclick = () => {
+  fimTimer = Math.max(fimTimer, Date.now()) + 15000; falou = false;
+  durTimer = Math.max(durTimer, (fimTimer - Date.now()) / 1000);
+  $('#timer').classList.remove('fim'); clearInterval(intervalo); intervalo = setInterval(tick, 250);
+  agendarBipes((fimTimer - Date.now()) / 1000); tick();
+};
 $('#timer-pular').onclick = pararTimer;
-
-function bip() {
-  try {
-    const ctx = new (window.AudioContext || window.webkitAudioContext)();
-    const o = ctx.createOscillator(), g = ctx.createGain();
-    o.frequency.value = 880; o.connect(g); g.connect(ctx.destination);
-    g.gain.setValueAtTime(0.2, ctx.currentTime);
-    o.start(); o.stop(ctx.currentTime + 0.4);
-  } catch { /* sem áudio */ }
-}
+$('#timer-som').onclick = () => {
+  const ordem = ['voz', 'bip', 'mudo'];
+  store.set('somTimer', ordem[(ordem.indexOf(somModo()) + 1) % ordem.length]);
+  mostrarModoSom();
+  if (!$('#timer').classList.contains('fim')) agendarBipes(Math.max(0, (fimTimer - Date.now()) / 1000));
+  toast(`${ICO.relogio} Fim do descanso: ${MODOS_SOM[somModo()]}`);
+};
 
 /* ---------- Tela ligada durante o treino ---------- */
 let wakeLock = null;
