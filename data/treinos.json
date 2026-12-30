@@ -174,20 +174,22 @@
               "descanso": 30
             },
             {
-              "ex": "rosca-martelo",
+              "ex": "rosca-inversa",
               "series": 3,
-              "reps": "12",
-              "descanso": 45
+              "reps": "10-12",
+              "descanso": 45,
+              "obs": "Antebraço forte = pegada que não abre."
             },
             {
-              "ex": "triceps-pulley",
+              "ex": "mergulho-paralelas",
               "series": 3,
-              "reps": "12",
-              "descanso": 45
+              "reps": "8-12",
+              "descanso": 75,
+              "obs": "Sem completar 8? Use o gráviton ou o banco."
             }
           ],
           "briefing": {
-            "texto": "Adriano, chegou o Treino C: força-resistência e condicionamento! Hoje o ritmo é mais alto, pra você ter gás até o último minuto da luta. Abrimos com a elevação pélvica: pensa na ponte, no upa, quadril explosivo lá em cima. Depois, landmine press, um braço de cada vez, sem girar o tronco, e a remada curvada. Aí começa o circuito final: afundo, burpee com sprawl e dead bug, quatro voltas, descanso curto. No sprawl, joga o quadril pra trás e pra baixo, como se estivesse defendendo uma queda. Quando o cansaço bater, a técnica não cai: diminui o ritmo, mas mantém a execução. Hoje não é sobre carga máxima, é sobre manter a qualidade debaixo de cansaço. E, no final, rosca martelo e tríceps na corda pra fechar o braço. Coração acelerado é sinal de que está funcionando. Vamos com tudo!",
+            "texto": "Adriano, chegou o Treino C: força-resistência e condicionamento! Hoje o ritmo é mais alto, pra você ter gás até o último minuto da luta. Abrimos com a elevação pélvica: pensa na ponte, no upa, quadril explosivo lá em cima. Depois, landmine press, um braço de cada vez, sem girar o tronco, e a remada curvada. Aí começa o circuito final: afundo, burpee com sprawl e dead bug, quatro voltas, descanso curto. No sprawl, joga o quadril pra trás e pra baixo, como se estivesse defendendo uma queda. Quando o cansaço bater, a técnica não cai: diminui o ritmo, mas mantém a execução. Hoje não é sobre carga máxima, é sobre manter a qualidade debaixo de cansaço. E, no final, rosca inversa, que fortalece antebraço e pegada, e mergulho nas paralelas, pra tríceps e peito. Coração acelerado é sinal de que está funcionando. Vamos com tudo!",
             "audio": "audios/adriano-C.mp3"
           }
         }

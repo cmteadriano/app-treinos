@@ -643,5 +643,35 @@
       "Suba as pernas enrolando o quadril para cima",
       "Desça devagar; dobre os joelhos se ficar difícil"
     ]
+  },
+  "rosca-inversa": {
+    "nome": "Rosca inversa com barra",
+    "grupo": "Bíceps / Antebraço",
+    "video": "https://youtube.com/shorts/vrN2woE9df4",
+    "fotos": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Reverse_Barbell_Curl/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Reverse_Barbell_Curl/1.jpg"
+    ],
+    "met": 5,
+    "dicas": [
+      "Pegada pronada (palmas para baixo), na largura dos ombros",
+      "Cotovelos colados ao corpo, sem balançar o tronco",
+      "Fortalece antebraço e pegada de manga e gola"
+    ]
+  },
+  "mergulho-paralelas": {
+    "nome": "Mergulho nas paralelas",
+    "grupo": "Tríceps / Peito",
+    "video": "https://youtube.com/shorts/R3q_Om-zGIQ",
+    "fotos": [
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dips_-_Triceps_Version/0.jpg",
+      "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dips_-_Triceps_Version/1.jpg"
+    ],
+    "met": 6,
+    "dicas": [
+      "Ombros para baixo e para trás, longe das orelhas",
+      "Tronco mais vertical foca tríceps; inclinado à frente pega mais peito",
+      "Desça até ~90° no cotovelo; use o gráviton ou elástico se não completar as reps"
+    ]
   }
 }
